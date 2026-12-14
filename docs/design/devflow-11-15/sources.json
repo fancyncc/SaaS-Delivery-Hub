@@ -1,0 +1,890 @@
+{
+  "schema": "local-design-source-manifest-v1",
+  "date": "2026-12-11",
+  "repository_baseline": "2e7a52a",
+  "scope": "User supplied offline documents and current local repository; design only.",
+  "sources": [
+    {
+      "chapter": "11.1",
+      "title": "11.1｜Issue、PR、CI 三类任务怎么拆（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/11-11｜专用 Agent：完成 Issue、PR 与 CI 分析（离线版）/11.1｜Issue、PR、CI 三类任务怎么拆（离线版）.md",
+      "sha256": "cc34baa0d0246d2bed617ce0bc7a27ff662995e1fe724b3efe4f6f7771ed085c",
+      "bytes": 19487,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 11.1｜Issue、PR、CI 三类任务怎么拆"
+        },
+        {
+          "line": 17,
+          "heading": "## 拆 Agent 前先问三个问题"
+        },
+        {
+          "line": 37,
+          "heading": "## 三个 Agent 各自拆的是什么任务"
+        },
+        {
+          "line": 59,
+          "heading": "## 这个设计是怎么想出来的"
+        },
+        {
+          "line": 83,
+          "heading": "## Prompt 不是一段话，而是一组工程合同"
+        },
+        {
+          "line": 115,
+          "heading": "## 三个 Prompt 的差异在哪里"
+        },
+        {
+          "line": 140,
+          "heading": "## 它们分别适合哪种 Agent Loop"
+        },
+        {
+          "line": 176,
+          "heading": "## 它们怎么接到 ChatAgent"
+        },
+        {
+          "line": 204,
+          "heading": "## 本节小结"
+        },
+        {
+          "line": 216,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "11.1-specialist-responsibilities.md"
+    },
+    {
+      "chapter": "11.2",
+      "title": "11.2｜源码解析：Issue、PR 与 CI 专用 Agent 怎样工作（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/11-11｜专用 Agent：完成 Issue、PR 与 CI 分析（离线版）/11.2｜源码解析：Issue、PR 与 CI 专用 Agent 怎样工作（离线版）.md",
+      "sha256": "f94c638f512577f2f76a0ccc9281dd2b6fd368f632dfc965c4c509b5569707f7",
+      "bytes": 25687,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 11.2｜源码解析：Issue、PR 与 CI 专用 Agent 怎样工作"
+        },
+        {
+          "line": 16,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 34,
+          "heading": "## 三个专用 Agent 会经过怎样的调用链？"
+        },
+        {
+          "line": 60,
+          "heading": "## Pydantic 怎样固定三类 Agent 的输出格式？"
+        },
+        {
+          "line": 150,
+          "heading": "## Prompt 怎样限制每个 Agent 的分析任务？"
+        },
+        {
+          "line": 175,
+          "heading": "## IssueAgent 怎样守住确定性分诊规则？"
+        },
+        {
+          "line": 231,
+          "heading": "## PRReviewAgent 怎样让阻塞问题覆盖乐观结论？"
+        },
+        {
+          "line": 283,
+          "heading": "## CIDebugAgent 怎样从第一个关键错误开始排查？"
+        },
+        {
+          "line": 312,
+          "heading": "## API 怎样保证证据来自当前仓库？"
+        },
+        {
+          "line": 345,
+          "heading": "## 用测试守住专用 Agent 的硬规则"
+        },
+        {
+          "line": 388,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 390,
+          "heading": "### 先在 Workspace 选择要分析的 Issue"
+        },
+        {
+          "line": 396,
+          "heading": "### 查看 IssueAgent 的结论、负责人和证据"
+        },
+        {
+          "line": 402,
+          "heading": "### 切换到 PR，核对变更文件"
+        },
+        {
+          "line": 408,
+          "heading": "### 查看 PRReviewAgent 的合入判断"
+        },
+        {
+          "line": 414,
+          "heading": "### 选择一条失败的 Workflow Run"
+        },
+        {
+          "line": 420,
+          "heading": "### 查看 CIDebugAgent 的根因与阻塞判断"
+        },
+        {
+          "line": 427,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "11.2-specialist-pipeline.md"
+    },
+    {
+      "chapter": "12.1",
+      "title": "12.1｜多 Agent 协作与协同模式（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/12-12｜多 Agent 工作流：协作完成复杂任务（离线版）/12.1｜多 Agent 协作与协同模式（离线版）.md",
+      "sha256": "f53f2bd4c8c668faea5e1bd98edb6a845f1d3cd8d5d349b21a170016de7e1301",
+      "bytes": 18728,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 12.1｜多 Agent 协作与协同模式"
+        },
+        {
+          "line": 30,
+          "heading": "## 先说清楚：什么是多 Agent 协作"
+        },
+        {
+          "line": 59,
+          "heading": "## 多 Agent 主要解决三个问题"
+        },
+        {
+          "line": 88,
+          "heading": "## 多 Agent 常见的四种协作方式"
+        },
+        {
+          "line": 120,
+          "heading": "## Agent 之间怎样传递信息"
+        },
+        {
+          "line": 132,
+          "heading": "## 为什么工程上更偏向中心化 Orchestrator"
+        },
+        {
+          "line": 160,
+          "heading": "## Planner 不是 CoT，而是任务图生成器"
+        },
+        {
+          "line": 195,
+          "heading": "## Observer 是反思机制的工程化版本"
+        },
+        {
+          "line": 233,
+          "heading": "## 动态切换不能全交给 LLM"
+        },
+        {
+          "line": 262,
+          "heading": "## A2A 和 MCP 解决的不是同一个连接问题"
+        },
+        {
+          "line": 270,
+          "heading": "## 什么时候不要上多 Agent"
+        },
+        {
+          "line": 311,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "12.1-collaboration.md"
+    },
+    {
+      "chapter": "12.2",
+      "title": "12.2｜源码解析：多 Agent 工程工作流怎样调度（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/12-12｜多 Agent 工作流：协作完成复杂任务（离线版）/12.2｜源码解析：多 Agent 工程工作流怎样调度（离线版）.md",
+      "sha256": "4636a64a54c8046e72376f8a2e1698ab02c6f00ce0fcaa23513ddeedc3fd7ca8",
+      "bytes": 23278,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 12.2｜源码解析：多 Agent 工程工作流怎样调度"
+        },
+        {
+          "line": 14,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 27,
+          "heading": "## 多 Agent 工作流是怎样运转的？"
+        },
+        {
+          "line": 53,
+          "heading": "## WorkflowSpec 怎样固定任务图？"
+        },
+        {
+          "line": 121,
+          "heading": "## Planner 为什么只负责任务规划？"
+        },
+        {
+          "line": 170,
+          "heading": "## 任务类型怎样绑定具体执行器？"
+        },
+        {
+          "line": 221,
+          "heading": "## Orchestrator 怎样按依赖关系调度任务？"
+        },
+        {
+          "line": 287,
+          "heading": "## Observer 怎样发现跨 Agent 冲突？"
+        },
+        {
+          "line": 330,
+          "heading": "## 工作流怎样限制 replan 次数？"
+        },
+        {
+          "line": 360,
+          "heading": "## Synthesis 怎样生成统一决策？"
+        },
+        {
+          "line": 388,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 390,
+          "heading": "### 把复合工程目标交给 Planner"
+        },
+        {
+          "line": 396,
+          "heading": "### 看清 WorkflowSpec，再决定是否执行"
+        },
+        {
+          "line": 402,
+          "heading": "### Orchestrator 会按依赖调度各个 Agent"
+        },
+        {
+          "line": 408,
+          "heading": "### Observer 和 Synthesis 会共同给出最终结论"
+        },
+        {
+          "line": 414,
+          "heading": "### 工作流记录可以在 Runs 页面回放"
+        },
+        {
+          "line": 420,
+          "heading": "## "
+        },
+        {
+          "line": 422,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "12.2-scheduling.md"
+    },
+    {
+      "chapter": "12.3",
+      "title": "12.3｜源码解析：中心化工作流怎样进入运行链路（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/12-12｜多 Agent 工作流：协作完成复杂任务（离线版）/12.3｜源码解析：中心化工作流怎样进入运行链路（离线版）.md",
+      "sha256": "e8fbc44d3ccdee359e446180425d9a858c5cd797ad5cb8577f6009ee15eac8da",
+      "bytes": 19251,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 12.3｜源码解析：中心化工作流怎样进入运行链路"
+        },
+        {
+          "line": 10,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 20,
+          "heading": "## 为什么选择中心化工作流"
+        },
+        {
+          "line": 49,
+          "heading": "## 服务端怎样从 Repository 构造工作流上下文？"
+        },
+        {
+          "line": 106,
+          "heading": "## 任务类型怎样绑定专用 Agent？"
+        },
+        {
+          "line": 152,
+          "heading": "## 工作流怎样注册成 ChatAgent 工具？"
+        },
+        {
+          "line": 203,
+          "heading": "## 高风险计划怎样进入确认流程？"
+        },
+        {
+          "line": 230,
+          "heading": "## 工作流和任务为什么要分两层保存？"
+        },
+        {
+          "line": 301,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 303,
+          "heading": "### 从 Chat 工作台发起中心化工作流"
+        },
+        {
+          "line": 309,
+          "heading": "### 先检查任务图中的高风险操作"
+        },
+        {
+          "line": 315,
+          "heading": "### 执行后查看跨 Agent 复核结果"
+        },
+        {
+          "line": 321,
+          "heading": "### Runs 页面会保存工作流和任务两层记录"
+        },
+        {
+          "line": 328,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "12.3-runtime-integration.md"
+    },
+    {
+      "chapter": "13.1",
+      "title": "13.1｜让 Agent 不乱写、不越权（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/13-13｜安全草稿、人工确认与审计（离线版）/13.1｜让 Agent 不乱写、不越权（离线版）.md",
+      "sha256": "0644cbc7c79ae42c573716f1f1fbb71764f74cb0e9f22dfa205cd0b997635f22",
+      "bytes": 17146,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 13.1｜让 Agent 不乱写、不越权"
+        },
+        {
+          "line": 24,
+          "heading": "## 为什么不能让 Agent 直接写"
+        },
+        {
+          "line": 52,
+          "heading": "## 第一条规则：只读分析和写入动作分层"
+        },
+        {
+          "line": 89,
+          "heading": "## 草稿模式：把危险动作降级成可审阅内容"
+        },
+        {
+          "line": 135,
+          "heading": "## 人工确认不是形式主义"
+        },
+        {
+          "line": 166,
+          "heading": "## 只读操作也要限制数据和路径"
+        },
+        {
+          "line": 203,
+          "heading": "## Prompt Injection 为什么不能只靠提示词防"
+        },
+        {
+          "line": 222,
+          "heading": "## 多 Agent 工作流里的安全闸"
+        },
+        {
+          "line": 243,
+          "heading": "## 这些安全规则在项目里怎样落地"
+        },
+        {
+          "line": 277,
+          "heading": "## 本节小结"
+        },
+        {
+          "line": 286,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "13.1-safety-policy.md"
+    },
+    {
+      "chapter": "13.2",
+      "title": "13.2｜源码解析：安全草稿、人工确认与审计怎样协作（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/13-13｜安全草稿、人工确认与审计（离线版）/13.2｜源码解析：安全草稿、人工确认与审计怎样协作（离线版）.md",
+      "sha256": "4fcd8e5cc67bc6021766cf191a0d942bb23152e64476918e84063bb11619422c",
+      "bytes": 24241,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 13.2｜源码解析：安全草稿、人工确认与审计怎样协作"
+        },
+        {
+          "line": 12,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 26,
+          "heading": "## 一条安全写入请求会经过哪些环节？"
+        },
+        {
+          "line": 54,
+          "heading": "## SafetyOutput 怎样固定安全判断？"
+        },
+        {
+          "line": 80,
+          "heading": "## 确定性规则怎样识别写操作？"
+        },
+        {
+          "line": 121,
+          "heading": "## 写入请求怎样保存成 ActionDraft？"
+        },
+        {
+          "line": 184,
+          "heading": "## 草稿状态怎样通过 API 流转？"
+        },
+        {
+          "line": 241,
+          "heading": "## ChatAgent 为什么默认只创建草稿？"
+        },
+        {
+          "line": 276,
+          "heading": "## 角色权限怎样把草稿创建和执行批准分开？"
+        },
+        {
+          "line": 329,
+          "heading": "## 外部写入怎样封装成适配器？"
+        },
+        {
+          "line": 373,
+          "heading": "## 成功和失败怎样写进审计日志？"
+        },
+        {
+          "line": 416,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 418,
+          "heading": "### 打开 Drafts 查看草稿状态"
+        },
+        {
+          "line": 424,
+          "heading": "### 填写内容，但只保存为草稿"
+        },
+        {
+          "line": 430,
+          "heading": "### 新草稿会进入 `pending_confirmation`"
+        },
+        {
+          "line": 436,
+          "heading": "### 只有具备权限的人才能确认执行"
+        },
+        {
+          "line": 442,
+          "heading": "### 审计时间线会记录整个过程"
+        },
+        {
+          "line": 448,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "13.2-confirmation-audit.md"
+    },
+    {
+      "chapter": "14.1",
+      "title": "14.1｜SSE、工具轨迹与 Agent 状态展示（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/14-14｜可观测与前端：看见 Agent 的执行过程（离线版）/14.1｜SSE、工具轨迹与 Agent 状态展示（离线版）.md",
+      "sha256": "3250979a90b32aff82b02d3efe5bc4f21269abb787a74bacc909eee71a010375",
+      "bytes": 19770,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 14.1｜SSE、工具轨迹与 Agent 状态展示"
+        },
+        {
+          "line": 26,
+          "heading": "## 为什么最终答案不够"
+        },
+        {
+          "line": 55,
+          "heading": "## SSE 是什么"
+        },
+        {
+          "line": 94,
+          "heading": "## 工具轨迹是什么"
+        },
+        {
+          "line": 150,
+          "heading": "## Agent 状态不是一个变量"
+        },
+        {
+          "line": 175,
+          "heading": "## 可观测不只有前端轨迹"
+        },
+        {
+          "line": 185,
+          "heading": "## 事件类型怎么分层"
+        },
+        {
+          "line": 219,
+          "heading": "## 界面为什么要这么设计"
+        },
+        {
+          "line": 259,
+          "heading": "## 为什么要有 Workspace"
+        },
+        {
+          "line": 283,
+          "heading": "## 为什么用 JS/TS 做前端"
+        },
+        {
+          "line": 305,
+          "heading": "## 怎么用 Vibe Coding 让 Agent 完成前端"
+        },
+        {
+          "line": 332,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "14.1-observability.md"
+    },
+    {
+      "chapter": "14.2",
+      "title": "14.2｜源码解析：流式响应与执行轨迹怎样生成（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/14-14｜可观测与前端：看见 Agent 的执行过程（离线版）/14.2｜源码解析：流式响应与执行轨迹怎样生成（离线版）.md",
+      "sha256": "7f984d2e1fc74bab985dfc4a17b70fbf1fe2c625ec74aa13f99cb06622eba82b",
+      "bytes": 26715,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 14.2｜源码解析：流式响应与执行轨迹怎样生成"
+        },
+        {
+          "line": 23,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 34,
+          "heading": "## 这条流式链路连接了哪些能力"
+        },
+        {
+          "line": 56,
+          "heading": "## 前后端需要共同遵守什么事件格式？"
+        },
+        {
+          "line": 85,
+          "heading": "## ChatAgent 怎样在工具执行前后发送事件？"
+        },
+        {
+          "line": 216,
+          "heading": "## FastAPI 怎样串起仓库、会话、Agent 和持久化？"
+        },
+        {
+          "line": 302,
+          "heading": "## 前端怎样从网络 chunk 还原完整事件？"
+        },
+        {
+          "line": 343,
+          "heading": "## 事件怎样变成界面上的运行状态？"
+        },
+        {
+          "line": 426,
+          "heading": "## 历史消息怎样还原工具轨迹？"
+        },
+        {
+          "line": 441,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 443,
+          "heading": "### 从页面操作触发一条流式分析"
+        },
+        {
+          "line": 449,
+          "heading": "### 工具轨迹与最终结果能够对上"
+        },
+        {
+          "line": 455,
+          "heading": "### 多 Agent 工作流会产生多条工具事件"
+        },
+        {
+          "line": 461,
+          "heading": "### `final` 到达后，消息才进入完成状态"
+        },
+        {
+          "line": 467,
+          "heading": "### 刷新页面后，工具轨迹仍然可以回放"
+        },
+        {
+          "line": 474,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "14.2-streaming.md"
+    },
+    {
+      "chapter": "14.3",
+      "title": "14.3｜源码解析：对话能力怎样组成研发工作台（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/14-14｜可观测与前端：看见 Agent 的执行过程（离线版）/14.3｜源码解析：对话能力怎样组成研发工作台（离线版）.md",
+      "sha256": "2a2e3ae584265e47b0cb88cf778aa025a5e8abd0cba1181bfe95a666ba7de55c",
+      "bytes": 16028,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 14.3｜源码解析：对话能力怎样组成研发工作台"
+        },
+        {
+          "line": 38,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 50,
+          "heading": "## 工作台先要固定三层范围"
+        },
+        {
+          "line": 64,
+          "heading": "## 每项任务怎样拥有独立的 Conversation？"
+        },
+        {
+          "line": 102,
+          "heading": "## 推荐问题怎样根据当前项目状态生成？"
+        },
+        {
+          "line": 130,
+          "heading": "## Plan Preview 怎样分开「决定做什么」和「真正执行」？"
+        },
+        {
+          "line": 175,
+          "heading": "## 推荐、计划和工具轨迹怎样共享上下文？"
+        },
+        {
+          "line": 195,
+          "heading": "## 多仓库报告怎样聚合确定性数据？"
+        },
+        {
+          "line": 226,
+          "heading": "## 实际验证结果"
+        },
+        {
+          "line": 228,
+          "heading": "### 先看清 Workspace、Repository 和 Conversation"
+        },
+        {
+          "line": 234,
+          "heading": "### 在当前会话进入计划模式"
+        },
+        {
+          "line": 240,
+          "heading": "### 检查 Plan Preview 的任务范围"
+        },
+        {
+          "line": 246,
+          "heading": "### 在同一会话查看统一结果"
+        },
+        {
+          "line": 253,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "14.3-workbench.md"
+    },
+    {
+      "chapter": "15.1",
+      "title": "15.1｜Agent Eval 不能只看回答像不像（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/15-15｜Agent Eval 与 Harness：验证并改进整个系统（离线版）/15.1｜Agent Eval 不能只看回答像不像（离线版）.md",
+      "sha256": "21b6d7bf3264595f5b819584e41ed1ee290ea66d546c811839b23e3d1cb9a66d",
+      "bytes": 17584,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 15.1｜Agent Eval 不能只看回答像不像"
+        },
+        {
+          "line": 11,
+          "heading": "## 为什么「回答像不像」靠不住"
+        },
+        {
+          "line": 23,
+          "heading": "## 模型评测和 Agent Eval 不是一回事"
+        },
+        {
+          "line": 41,
+          "heading": "## Offline Eval（离线评测）和 Online Eval（在线评测）要分工"
+        },
+        {
+          "line": 51,
+          "heading": "## 一个 Eval Case 应该长什么样"
+        },
+        {
+          "line": 78,
+          "heading": "## Eval 数据集怎样避免「自己考自己」"
+        },
+        {
+          "line": 88,
+          "heading": "## Agent Eval 评哪些指标"
+        },
+        {
+          "line": 110,
+          "heading": "## 工具调对了，也要问「是谁决定调的」"
+        },
+        {
+          "line": 162,
+          "heading": "## 谁来打分"
+        },
+        {
+          "line": 182,
+          "heading": "## Eval 如何反过来改系统"
+        },
+        {
+          "line": 194,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "15.1-agent-evaluation.md"
+    },
+    {
+      "chapter": "15.2",
+      "title": "15.2｜源码解析：RAG 质量评测怎样复用 ChatAgent 的完整调用链（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/15-15｜Agent Eval 与 Harness：验证并改进整个系统（离线版）/15.2｜源码解析：RAG 质量评测怎样复用 ChatAgent 的完整调用链（离线版）.md",
+      "sha256": "36c8531cc37c98e12ed47df4b77474be804dde713ca4e5069de6903f8840e32a",
+      "bytes": 43555,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 15.2｜源码解析：RAG 质量评测怎样复用 ChatAgent 的完整调用链"
+        },
+        {
+          "line": 29,
+          "heading": "## 源码阅读导航"
+        },
+        {
+          "line": 44,
+          "heading": "## 一、先找入口：RAG 质量评测是一个后台任务"
+        },
+        {
+          "line": 141,
+          "heading": "## 二、三种 Case 来源，只有固定评测集适合做回归基线"
+        },
+        {
+          "line": 233,
+          "heading": "### 下载后，怎样把固定评测跑起来"
+        },
+        {
+          "line": 263,
+          "heading": "## 三、评测集 Hash 让「同一套题」可以被核对"
+        },
+        {
+          "line": 307,
+          "heading": "## 四、每条 Case 都经过与生产聊天相同的上下文装配"
+        },
+        {
+          "line": 421,
+          "heading": "## 五、Trace 怎样变成可评分的上下文与来源"
+        },
+        {
+          "line": 479,
+          "heading": "## 六、第一道门：确定性硬规则"
+        },
+        {
+          "line": 556,
+          "heading": "## 七、第二道门：检索指标回答「证据排在哪里」"
+        },
+        {
+          "line": 598,
+          "heading": "## 八、第三道门：RAGAS 评估上下文、回答与 Agent 行为"
+        },
+        {
+          "line": 657,
+          "heading": "## 九、状态汇总：Judge 不完整绝不能显示「通过」"
+        },
+        {
+          "line": 714,
+          "heading": "## 十、后台进度怎样落入同一条 EvalRun"
+        },
+        {
+          "line": 772,
+          "heading": "## 十一、真实结果页怎样区分执行完成和质量失败"
+        },
+        {
+          "line": 786,
+          "heading": "## 十二、评测完整不等于质量通过"
+        },
+        {
+          "line": 797,
+          "heading": "## 十三、逐题报告怎样判断失败发生在哪一层"
+        },
+        {
+          "line": 816,
+          "heading": "## 十四、重评分：只重试 Judge，不重新运行 Agent"
+        },
+        {
+          "line": 852,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "15.2-full-chain-evaluation.md"
+    },
+    {
+      "chapter": "15.3",
+      "title": "15.3｜项目总结：DevFlow AI 是怎样驾驭 Agent 的（离线版）",
+      "source_path": "D:/Program Data/CursorProjects/DevFlowAI/DevFlowAI离线版/15-15｜Agent Eval 与 Harness：验证并改进整个系统（离线版）/15.3｜项目总结：DevFlow AI 是怎样驾驭 Agent 的（离线版）.md",
+      "sha256": "cf3c7a638f3670fa2c6969ac2444faf389f292a5863b92e3a7c72cc7521ccee8",
+      "bytes": 21584,
+      "sections": [
+        {
+          "line": 1,
+          "heading": "# 15.3｜项目总结：DevFlow AI 是怎样驾驭 Agent 的"
+        },
+        {
+          "line": 17,
+          "heading": "## 先说 Prompt Engineering：怎样把话说清楚"
+        },
+        {
+          "line": 43,
+          "heading": "## 再说 Context Engineering：怎样把信息给对"
+        },
+        {
+          "line": 65,
+          "heading": "## Harness 是什么：给强大的模型装上「马具」"
+        },
+        {
+          "line": 93,
+          "heading": "## Prompt、Context、Harness 是怎样一层层扩大的"
+        },
+        {
+          "line": 107,
+          "heading": "## 回到 DevFlow AI：整条课程主线做的正是 Harness Engineering"
+        },
+        {
+          "line": 125,
+          "heading": "## 用 Harness 视角再看 DevFlow AI"
+        },
+        {
+          "line": 147,
+          "heading": "## OpenAI 的实践：先给 Agent 建一个能工作的环境"
+        },
+        {
+          "line": 157,
+          "heading": "### 第一类工作：上下文管理"
+        },
+        {
+          "line": 167,
+          "heading": "### 第二类工作：验证与反馈"
+        },
+        {
+          "line": 177,
+          "heading": "### 第三类工作：持续清理技术债"
+        },
+        {
+          "line": 185,
+          "heading": "## Anthropic 的实践：让长任务一段一段完成"
+        },
+        {
+          "line": 208,
+          "heading": "## Harness Engineering 是不是「新瓶装旧酒」"
+        },
+        {
+          "line": 228,
+          "heading": "## Harness 工程真正研究什么"
+        },
+        {
+          "line": 244,
+          "heading": "## 本章小结"
+        },
+        {
+          "line": 261,
+          "heading": "## 继续学习"
+        }
+      ],
+      "design_file": "15.3-harness-governance.md"
+    }
+  ]
+}

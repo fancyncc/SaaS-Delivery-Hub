@@ -1,0 +1,44 @@
+# Shared Milvus standalone dependencies. Internal ports only; use local-rag override for host access.
+services:
+  milvus-etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    restart: unless-stopped
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    command: ["etcd", "-advertise-client-urls=http://milvus-etcd:2379", "-listen-client-urls", "http://0.0.0.0:2379", "--data-dir", "/etcd"]
+    volumes: ["milvus_etcd:/etcd"]
+    healthcheck: {test: ["CMD", "etcdctl", "endpoint", "health"], interval: 10s, timeout: 5s, retries: 10}
+  milvus-minio:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MILVUS_STORAGE_USER:-milvus_storage}
+      MINIO_ROOT_PASSWORD: ${MILVUS_STORAGE_PASSWORD:-milvus_local_storage_change_me}
+    command: ["minio", "server", "/data"]
+    volumes: ["milvus_objects:/data"]
+    healthcheck: {test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"], interval: 10s, timeout: 5s, retries: 10}
+  milvus:
+    image: milvusdb/milvus:v2.6.6
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    security_opt: ["seccomp:unconfined"]
+    environment:
+      ETCD_ENDPOINTS: milvus-etcd:2379
+      MINIO_ADDRESS: milvus-minio:9000
+      MINIO_ACCESS_KEY_ID: ${MILVUS_STORAGE_USER:-milvus_storage}
+      MINIO_SECRET_ACCESS_KEY: ${MILVUS_STORAGE_PASSWORD:-milvus_local_storage_change_me}
+      MINIO_REGION: us-east-1
+      MQ_TYPE: woodpecker
+    volumes: ["milvus_data:/var/lib/milvus"]
+    depends_on:
+      milvus-etcd: {condition: service_healthy}
+      milvus-minio: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"], interval: 10s, timeout: 5s, retries: 20, start_period: 90s}
+volumes:
+  milvus_etcd:
+  milvus_objects:
+  milvus_data:
+

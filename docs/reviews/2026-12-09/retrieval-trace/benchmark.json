@@ -1,0 +1,36 @@
+{
+  "kind": "synthetic_ledger_only",
+  "samples": 30,
+  "candidates": 120,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "baseline_ms": {
+    "p50": 0.065,
+    "p95": 0.103
+  },
+  "trace_capture_ms": {
+    "p50": 22.68,
+    "p95": 28.922
+  },
+  "atomic_persistence_ms": {
+    "p50": 28.727,
+    "p95": 33.798
+  },
+  "capture_plus_persistence_ms": {
+    "p50": 51.125,
+    "p95": 59.424
+  },
+  "serialized_bytes": {
+    "p50": 384931.0,
+    "p95": 384932
+  },
+  "persistence_failure_rate": 0.0,
+  "all_results_equal": true,
+  "limits": "No network, real models or end-to-end quality/production latency measured.",
+  "gates": {
+    "max_capture_plus_persistence_p95_ms": 100,
+    "max_artifact_bytes": 1000000,
+    "max_persistence_failure_rate": 0
+  },
+  "passed": true
+}

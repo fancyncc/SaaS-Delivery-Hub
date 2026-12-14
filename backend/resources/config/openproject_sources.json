@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "repository": "opf/openproject",
+  "revision": "f3453f4de962af265abbfcbefbc816c25d421825",
+  "license": "CC-BY-4.0",
+  "source_family": "opf-pm2-guide-3.1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a0b6703c7f9f3135e173b60c99c4f8d6965454aa5d6bdf6391515f3fc7c732f1",
+      "bytes": 4763,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/README.md"
+    },
+    {
+      "path": "1-introduction/README.md",
+      "sha256": "8f2012b0c24113898dca6d16868e3effbf97e066cc1d06d7e97884bee8e3f500",
+      "bytes": 7079,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/1-introduction/README.md"
+    },
+    {
+      "path": "2-project-management/README.md",
+      "sha256": "b43e715e63f9b34f7d8068b19857a44a3c039dfab55bf3278b17f2418c5c2295",
+      "bytes": 19343,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/2-project-management/README.md"
+    },
+    {
+      "path": "3-overview-pm2/README.md",
+      "sha256": "aca027f766c0e0e5f3544eff8a5c31b04c3529b415e6782083e4ee7d983dbda5",
+      "bytes": 21487,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/3-overview-pm2/README.md"
+    },
+    {
+      "path": "4-project-organisation-and-roles/README.md",
+      "sha256": "32fe2d6423b47c1bde00defee4acf6cefa1f96d438769d2b2a77275526572c84",
+      "bytes": 20795,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/4-project-organisation-and-roles/README.md"
+    },
+    {
+      "path": "5-initiating-phase/README.md",
+      "sha256": "18862236d27c03244f5bb01727b90529ab9292424673605eef2b9103cf5395bb",
+      "bytes": 13595,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/5-initiating-phase/README.md"
+    },
+    {
+      "path": "6-planning-phase/README.md",
+      "sha256": "7a42ce8528085c7eb839918b2783f95e60133f554eb36e7e513b6c44f2eb710a",
+      "bytes": 32229,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/6-planning-phase/README.md"
+    },
+    {
+      "path": "7-executing-phase/README.md",
+      "sha256": "334871c02b525712ca73d49619d152ecb15ef35d5f5605100bb35bf862ec1246",
+      "bytes": 16396,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/7-executing-phase/README.md"
+    },
+    {
+      "path": "8-closing-phase/README.md",
+      "sha256": "1b513f4c795b123a3b5a0305ff049a74f389a9473ed47033b4f5b9d921cd126e",
+      "bytes": 11532,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/8-closing-phase/README.md"
+    },
+    {
+      "path": "9-monitor-and-control/README.md",
+      "sha256": "ce293c6852a2071cb0beb0d99f6b4c62f641d823fac5f35dcf10b2de45fbbee3",
+      "bytes": 42284,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/9-monitor-and-control/README.md"
+    },
+    {
+      "path": "appendices/README.md",
+      "sha256": "42d8d3f11d5e0017b111afa0febe5d8d9a75f0440080d39b40ad99629b69d51a",
+      "bytes": 83841,
+      "url": "https://raw.githubusercontent.com/opf/openproject/f3453f4de962af265abbfcbefbc816c25d421825/docs/project-management-guide/appendices/README.md"
+    }
+  ]
+}

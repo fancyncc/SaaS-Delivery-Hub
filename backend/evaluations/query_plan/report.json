@@ -1,0 +1,334 @@
+{
+  "fixture_count": 18,
+  "repeats": 50,
+  "metrics": {
+    "before": {
+      "intent_precision": 1.0,
+      "intent_recall": 0.85,
+      "intent_exact_match": 0.8333333333333334,
+      "parser_mean_ms": 0.0127801112507263,
+      "parser_p95_ms": 0.02200000744778663
+    },
+    "after": {
+      "intent_precision": 1.0,
+      "intent_recall": 1.0,
+      "intent_exact_match": 1.0,
+      "parser_mean_ms": 0.12136355550157735,
+      "parser_p95_ms": 0.1998999941861257,
+      "route_accuracy": 1.0,
+      "temporal_accuracy": 1.0,
+      "explicit_entity_recall": 1.0
+    },
+    "coverage_fixture": {
+      "required": 4,
+      "covered": 3,
+      "missing": [
+        "PLAN-008:condition"
+      ],
+      "decision": "partial"
+    }
+  },
+  "unmeasured": [
+    "real_bm25_dense_recall",
+    "real_reranker_precision",
+    "generated_answer_correctness",
+    "production_end_to_end_latency",
+    "business_enumeration_completeness"
+  ],
+  "limitations": "Fixed offline parser and coverage fixtures. Relevance is not answer correctness. No real model/service measurements.",
+  "cases": [
+    {
+      "id": "identifier",
+      "before_intents": [
+        "identifier"
+      ],
+      "after_intents": [
+        "identifier"
+      ],
+      "expected_intents": [
+        "identifier"
+      ],
+      "entities": [
+        "PLAN-007"
+      ],
+      "entities_expected": [
+        "PLAN-007"
+      ],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "multi",
+      "before_intents": [
+        "comparison",
+        "condition",
+        "enumeration",
+        "identifier"
+      ],
+      "after_intents": [
+        "comparison",
+        "condition",
+        "enumeration",
+        "identifier",
+        "reason"
+      ],
+      "expected_intents": [
+        "comparison",
+        "condition",
+        "enumeration",
+        "identifier",
+        "reason"
+      ],
+      "entities": [
+        "PLAN-007",
+        "PLAN-008"
+      ],
+      "entities_expected": [
+        "PLAN-007",
+        "PLAN-008"
+      ],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "reason",
+      "before_intents": [],
+      "after_intents": [
+        "reason"
+      ],
+      "expected_intents": [
+        "reason"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "condition",
+      "before_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "after_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "expected_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "enumeration",
+      "before_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "after_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "expected_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "comparison",
+      "before_intents": [
+        "comparison",
+        "condition"
+      ],
+      "after_intents": [
+        "comparison",
+        "condition"
+      ],
+      "expected_intents": [
+        "comparison",
+        "condition"
+      ],
+      "entities": [
+        "Basic",
+        "Pro"
+      ],
+      "entities_expected": [
+        "Basic",
+        "Pro"
+      ],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "version",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "history",
+      "before_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "after_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "expected_intents": [
+        "condition",
+        "enumeration"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "as_of",
+      "before_intents": [
+        "condition"
+      ],
+      "after_intents": [
+        "condition"
+      ],
+      "expected_intents": [
+        "condition"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "range",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "live_owner",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "live_tasks",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "definition",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "calculation",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "reference",
+      "before_intents": [],
+      "after_intents": [],
+      "expected_intents": [],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "out_of_scope",
+      "before_intents": [
+        "identifier"
+      ],
+      "after_intents": [
+        "identifier"
+      ],
+      "expected_intents": [
+        "identifier"
+      ],
+      "entities": [
+        "PLAN-999"
+      ],
+      "entities_expected": [
+        "PLAN-999"
+      ],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "priority",
+      "before_intents": [
+        "priority"
+      ],
+      "after_intents": [
+        "priority"
+      ],
+      "expected_intents": [
+        "priority"
+      ],
+      "entities": [],
+      "entities_expected": [],
+      "route_correct": true,
+      "temporal_correct": true
+    },
+    {
+      "id": "english_reason",
+      "before_intents": [
+        "identifier"
+      ],
+      "after_intents": [
+        "identifier",
+        "reason"
+      ],
+      "expected_intents": [
+        "identifier",
+        "reason"
+      ],
+      "entities": [
+        "PLAN-007"
+      ],
+      "entities_expected": [
+        "PLAN-007"
+      ],
+      "route_correct": true,
+      "temporal_correct": true
+    }
+  ]
+}

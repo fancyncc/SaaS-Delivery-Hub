@@ -1,0 +1,75 @@
+{
+  "purpose": "One configured-provider planner smoke; not a model accuracy benchmark.",
+  "model": "qwen-plus",
+  "timeout_seconds": 5.0,
+  "production_enabled": false,
+  "configuration_file_changed": false,
+  "plan_validation": {
+    "valid": true,
+    "errors": []
+  },
+  "plan_status": "READY",
+  "planning_trace": [
+    {
+      "stage": "planning_context",
+      "context": {
+        "request_id": "ef9a7135-3aa8-465a-a3e4-7a866dc4d4a5",
+        "revision": 1,
+        "scope_ref": "request:ef9a7135-3aa8-465a-a3e4-7a866dc4d4a5",
+        "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+        "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "capability_ids": [],
+        "strategies": [
+          "DOCUMENT_HYBRID",
+          "DOCUMENT_BM25",
+          "BOUNDED_ENUMERATION"
+        ],
+        "policies": [
+          "no_fact_substitution",
+          "preserve_requirements",
+          "no_acl_from_model",
+          "latest_from_postgresql"
+        ],
+        "budget": {
+          "remaining": {
+            "tasks": 8,
+            "retrieval_calls": 24,
+            "read_calls": 128,
+            "scan_pages": 32,
+            "rerank_candidates": 96,
+            "context_tokens": 1200,
+            "supplement_rounds": 2,
+            "planning_calls": 1
+          },
+          "remaining_seconds": 44.921999999991385
+        }
+      }
+    },
+    {
+      "stage": "evidence_requirements",
+      "count": 2
+    },
+    {
+      "stage": "rule_planning",
+      "templates": [
+        "DOCUMENT_HYBRID"
+      ]
+    },
+    {
+      "stage": "planning_llm",
+      "reason": "custom_multi_target_layout",
+      "called": true,
+      "accepted": false,
+      "error": "TimeoutError"
+    },
+    {
+      "stage": "plan_validation",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "shared_model_calls": 1,
+  "prompt_sha256": "8ed8355f55637537b892d45640a4adf1408a5347c8e64de7f91747be862df9d3",
+  "proposal_schema_sha256": "88ddeda3eea1b49e7c70f09ed75c614e3dd364f074bcb95cc64efcc5bcb0fa76",
+  "limitation": "Single synthetic developer request against the configured provider; timeout verifies safe rule retention only. Not a real-model planning quality pass."
+}

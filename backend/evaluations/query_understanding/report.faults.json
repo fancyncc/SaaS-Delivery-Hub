@@ -1,0 +1,272 @@
+{
+  "purpose": "Injected recovery/control-flow tests; not real-model quality, latency or token measurements.",
+  "scenarios": [
+    {
+      "fault": "timeout",
+      "fallback_enabled": true,
+      "fixture_count": 19,
+      "model_calls_are_injected": true,
+      "experiments": {
+        "A_rules": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 2.390631578947368,
+            "understanding_p95_ms": 3.846,
+            "understanding_p50_ms": 2.33,
+            "llm_calls": 0,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "B_llm_only": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 10.464,
+            "understanding_p95_ms": 41.658,
+            "understanding_p50_ms": 8.708,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "C_with_hints": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 9.295263157894738,
+            "understanding_p95_ms": 16.668,
+            "understanding_p50_ms": 8.892,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        }
+      }
+    },
+    {
+      "fault": "timeout",
+      "fallback_enabled": false,
+      "fixture_count": 19,
+      "model_calls_are_injected": true,
+      "experiments": {
+        "A_rules": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 2.304157894736842,
+            "understanding_p95_ms": 4.164,
+            "understanding_p50_ms": 2.12,
+            "llm_calls": 0,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "B_llm_only": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.631578947368421,
+            "intent_micro_f1": 0.7450980392156863,
+            "entity_exact_match": 0.15789473684210525,
+            "entity_attribute_binding_exact": 0.05263157894736842,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.0,
+            "continued_count": 0,
+            "wrong_release_count": 0,
+            "wrong_release_rate": null,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": null,
+            "clarification_precision": null,
+            "clarification_recall": 0.0,
+            "fallback_coverage": null,
+            "fallback_exact_match": null,
+            "fallback_count": 0,
+            "understanding_mean_ms": 6.892631578947369,
+            "understanding_p95_ms": 8.369,
+            "understanding_p50_ms": 6.752,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "C_with_hints": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.631578947368421,
+            "intent_micro_f1": 0.7450980392156863,
+            "entity_exact_match": 0.15789473684210525,
+            "entity_attribute_binding_exact": 0.05263157894736842,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.0,
+            "continued_count": 0,
+            "wrong_release_count": 0,
+            "wrong_release_rate": null,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": null,
+            "clarification_precision": null,
+            "clarification_recall": 0.0,
+            "fallback_coverage": null,
+            "fallback_exact_match": null,
+            "fallback_count": 0,
+            "understanding_mean_ms": 7.212315789473684,
+            "understanding_p95_ms": 7.779,
+            "understanding_p50_ms": 7.303,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        }
+      }
+    },
+    {
+      "fault": "invalid_output",
+      "fallback_enabled": true,
+      "fixture_count": 19,
+      "model_calls_are_injected": true,
+      "experiments": {
+        "A_rules": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 2.5850526315789475,
+            "understanding_p95_ms": 6.074,
+            "understanding_p50_ms": 2.049,
+            "llm_calls": 0,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "B_llm_only": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 9.233947368421052,
+            "understanding_p95_ms": 16.283,
+            "understanding_p50_ms": 9.031,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        },
+        "C_with_hints": {
+          "measured": true,
+          "metrics": {
+            "intent_exact_match": 0.9473684210526315,
+            "intent_micro_f1": 0.9841269841269841,
+            "entity_exact_match": 0.8947368421052632,
+            "entity_attribute_binding_exact": 0.7894736842105263,
+            "literal_constraint_retention": 1.0,
+            "complete_query_needs_exact": 0.7368421052631579,
+            "continued_count": 17,
+            "wrong_release_count": 0,
+            "wrong_release_rate": 0.0,
+            "model_wrong_release_rate": null,
+            "fallback_wrong_release_rate": 0.0,
+            "clarification_precision": 1.0,
+            "clarification_recall": 1.0,
+            "fallback_coverage": 0.8947368421052632,
+            "fallback_exact_match": 0.7368421052631579,
+            "fallback_count": 19,
+            "understanding_mean_ms": 9.174684210526316,
+            "understanding_p95_ms": 14.517,
+            "understanding_p50_ms": 8.694,
+            "llm_calls": 19,
+            "measured_token_usage": null,
+            "llm_success_p95_ms": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Frozen upstream bytes and labels must survive Windows/Linux checkouts unchanged.
+* -text whitespace=-trailing-space,-space-before-tab,cr-at-eol

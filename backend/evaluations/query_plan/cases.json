@@ -1,0 +1,20 @@
+[
+  {"id":"identifier", "question":"编号 PLAN-007 的字段 limit 值是多少？", "intents":["fact","identifier"], "entities":["PLAN-007"], "route":"identifier_hybrid"},
+  {"id":"multi", "question":"比较 PLAN-007 与 PLAN-008 的所有限制条件及原因", "intents":["fact","identifier","comparison","enumeration","condition","reason"], "entities":["PLAN-007","PLAN-008"], "route":"identifier_hybrid"},
+  {"id":"reason", "question":"为什么需要审批？", "intents":["fact","reason"], "route":"hybrid"},
+  {"id":"condition", "question":"申请退款需要满足什么条件，哪些情况不适用，除非审批？", "intents":["fact","condition","enumeration"], "route":"hybrid"},
+  {"id":"enumeration", "question":"列出所有退款条件", "intents":["fact","condition","enumeration"], "route":"hybrid"},
+  {"id":"comparison", "question":"比较“Basic”和“Pro”的限额与条件", "intents":["fact","comparison","condition"], "entities":["Basic","Pro"], "route":"hybrid"},
+  {"id":"version", "question":"V2 Token上限是多少？", "intents":["fact"], "route":"hybrid", "temporal":"version"},
+  {"id":"history", "question":"历史退款制度有哪些例外？", "intents":["fact","enumeration","condition"], "route":"hybrid", "temporal":"historical"},
+  {"id":"as_of", "question":"2025年3月1日退款条件是什么？", "intents":["fact","condition"], "route":"hybrid", "temporal":"as_of"},
+  {"id":"range", "question":"2025-01-01到2025-12-31的退款规则", "intents":["fact"], "route":"hybrid", "temporal":"range"},
+  {"id":"live_owner", "question":"当前项目由谁负责？", "intents":["fact"], "route":"structured"},
+  {"id":"live_tasks", "question":"我的逾期任务有多少？", "intents":["fact"], "route":"structured"},
+  {"id":"definition", "question":"字段 limit 的定义和类型是什么？", "intents":["fact"], "route":"hybrid"},
+  {"id":"calculation", "question":"计费金额的计算公式是什么？", "intents":["fact"], "route":"hybrid"},
+  {"id":"reference", "question":"它的限额是多少？", "intents":["fact"], "route":"hybrid"},
+  {"id":"out_of_scope", "question":"编号 PLAN-999 的字段值是多少？", "intents":["fact","identifier"], "entities":["PLAN-999"], "route":"identifier_hybrid"},
+  {"id":"priority", "question":"相同 key 按什么顺序覆盖？", "intents":["fact","priority"], "route":"hybrid"},
+  {"id":"english_reason", "question":"Why does PLAN-007 require approval?", "intents":["fact","identifier","reason"], "entities":["PLAN-007"], "route":"identifier_hybrid"}
+]

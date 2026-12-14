@@ -1,0 +1,47 @@
+{
+  "independent_review_completed": false,
+  "customer_documents": false,
+  "scope": "project operation and public software verification; development corpus",
+  "sources": [
+    {
+      "document": "sources/RAG_BINARY_DOCUMENTS.md",
+      "sha256": "fb7497373be5dcde3a28de79ba7383931cced9fcb0f4e51d1061fe543450a123",
+      "source_kind": "maintained_project_document",
+      "source": "docs/RAG_BINARY_DOCUMENTS.md",
+      "revision": "306ef05cc14b0ffe75cb811884dbffabcac225b2",
+      "license": "repository license"
+    },
+    {
+      "document": "sources/CONTEXT_MEMORY.md",
+      "sha256": "385e300dd81a00e05718060e8210eeb594a77df72cf3d1a0fc72bfb5168a7a44",
+      "source_kind": "maintained_project_document",
+      "source": "docs/CONTEXT_MEMORY.md",
+      "revision": "306ef05cc14b0ffe75cb811884dbffabcac225b2",
+      "license": "repository license"
+    },
+    {
+      "document": "sources/CHAT_AGENT.md",
+      "sha256": "ea8276f373e53196c47b010d57c117a6a5241dca565f3d63d31c708728f5f92b",
+      "source_kind": "maintained_project_document",
+      "source": "docs/CHAT_AGENT.md",
+      "revision": "306ef05cc14b0ffe75cb811884dbffabcac225b2",
+      "license": "repository license"
+    },
+    {
+      "document": "sources/PREPRODUCTION_RUNBOOK.md",
+      "sha256": "b6c0ddb5e6bb5a294d025154296bc1f95264c3018b77f8b4a6b216713927a612",
+      "source_kind": "maintained_project_document",
+      "source": "docs/PREPRODUCTION_RUNBOOK.md",
+      "revision": "306ef05cc14b0ffe75cb811884dbffabcac225b2",
+      "license": "repository license"
+    },
+    {
+      "document": "sources/NIST.IR.8397.pdf",
+      "sha256": "cadab12c1f7b1a6a8f844d19180381211e1c29d05554bd9efb277442d8fd983d",
+      "source_kind": "public_government_publication",
+      "source": "https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf",
+      "revision": null,
+      "license": "US government work"
+    }
+  ]
+}

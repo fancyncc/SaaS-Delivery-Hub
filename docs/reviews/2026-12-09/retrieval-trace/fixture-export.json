@@ -1,0 +1,652 @@
+{
+  "trace_schema_version": 1,
+  "trace_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e",
+  "created_at": "2026-12-08T16:14:53.075911+00:00",
+  "status": "completed",
+  "complete": true,
+  "incomplete_reasons": [],
+  "question": "发布前需要满足哪些条件？",
+  "scope": {
+    "entrypoint": "knowledge_inspect",
+    "project_ids": [],
+    "evidence_budget": 1200
+  },
+  "metadata": {
+    "pipeline_schema": 16,
+    "models": {
+      "reranker_model": "fixture-qwen3",
+      "reranker_revision": "fixture-v1"
+    }
+  },
+  "stages": [
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:1",
+      "sequence": 1,
+      "stage": "bm25_recall",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 0.599,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [],
+      "output_refs": [
+        "a77b3172822a33e17154b22cecfc16f83b3e69eac891dc2a0b231fe5fcc5587c"
+      ],
+      "counts": {
+        "input": 0,
+        "output": 1,
+        "added": 1,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 0,
+        "output_occurrences": 1
+      },
+      "parameters": {
+        "backend": "opensearch"
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "added",
+          "reason": null,
+          "input_position": null,
+          "output_position": 1
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": []
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:2",
+      "sequence": 2,
+      "stage": "vector_recall",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 0.946,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [],
+      "output_refs": [
+        "861aa0e246a374b0732771a57cc668c83c13c109a1186df7815026238158532b",
+        "896d4da8dfc66858bde1677b82daf8a8015a54b7b0a359e5dca681c6f9879ad8"
+      ],
+      "counts": {
+        "input": 0,
+        "output": 2,
+        "added": 2,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 0,
+        "output_occurrences": 2
+      },
+      "parameters": {
+        "backend": "milvus"
+      },
+      "decisions": [
+        {
+          "candidate_id": "9f7ae8fa9e64333c859eacd10db8f28a",
+          "chunk_id": "release-policy:overview",
+          "action": "added",
+          "reason": null,
+          "input_position": null,
+          "output_position": 1
+        },
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "added",
+          "reason": null,
+          "input_position": null,
+          "output_position": 2
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": []
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:3",
+      "sequence": 3,
+      "stage": "fusion",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 1.437,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "d113a28325c2833c38410d26e51eccd8905d30b4cc24121fd54bd091a40ca99c",
+        "92835f5c77052907467ea9a6e5bf4da120461f5537c20876182bf5943e6fc047"
+      ],
+      "output_refs": [
+        "d113a28325c2833c38410d26e51eccd8905d30b4cc24121fd54bd091a40ca99c",
+        "92835f5c77052907467ea9a6e5bf4da120461f5537c20876182bf5943e6fc047"
+      ],
+      "counts": {
+        "input": 2,
+        "output": 2,
+        "added": 0,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 2,
+        "output_occurrences": 2
+      },
+      "parameters": {
+        "method": "RRF",
+        "k": 60,
+        "limit": 2,
+        "authorized_ids": [
+          "release-policy:approval",
+          "release-policy:overview"
+        ],
+        "routes": {
+          "vector": [
+            [
+              "release-policy:overview",
+              0.9
+            ],
+            [
+              "release-policy:approval",
+              0.8
+            ]
+          ],
+          "bm25": [
+            [
+              "release-policy:approval",
+              9.8
+            ]
+          ]
+        }
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        },
+        {
+          "candidate_id": "9f7ae8fa9e64333c859eacd10db8f28a",
+          "chunk_id": "release-policy:overview",
+          "action": "retained",
+          "reason": null,
+          "input_position": 2,
+          "output_position": 2
+        }
+      ],
+      "replay": "rrf",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:2"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:4",
+      "sequence": 4,
+      "stage": "rerank",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 1.898,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1",
+        "fcfc8371a6ff82457be7ba64d8c8c202f4d564ba11189c7d093ffd166daaed13"
+      ],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1",
+        "fcfc8371a6ff82457be7ba64d8c8c202f4d564ba11189c7d093ffd166daaed13"
+      ],
+      "counts": {
+        "input": 2,
+        "output": 2,
+        "added": 0,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 2,
+        "output_occurrences": 2
+      },
+      "parameters": {
+        "actual_model": "fixture-qwen3",
+        "revision": "fixture-v1"
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        },
+        {
+          "candidate_id": "9f7ae8fa9e64333c859eacd10db8f28a",
+          "chunk_id": "release-policy:overview",
+          "action": "retained",
+          "reason": null,
+          "input_position": 2,
+          "output_position": 2
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:3"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5",
+      "sequence": 5,
+      "stage": "relevance",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 2.143,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1",
+        "fcfc8371a6ff82457be7ba64d8c8c202f4d564ba11189c7d093ffd166daaed13"
+      ],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "counts": {
+        "input": 2,
+        "output": 1,
+        "added": 0,
+        "removed": 1,
+        "merged": 0,
+        "input_occurrences": 2,
+        "output_occurrences": 1
+      },
+      "parameters": {},
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        },
+        {
+          "candidate_id": "9f7ae8fa9e64333c859eacd10db8f28a",
+          "chunk_id": "release-policy:overview",
+          "action": "removed",
+          "reason": "RELEVANCE_BELOW_THRESHOLD",
+          "input_position": 2,
+          "output_position": null,
+          "value": 0.18,
+          "threshold": 0.5
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:4"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:6",
+      "sequence": 6,
+      "stage": "mmr",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 2.312,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "counts": {
+        "input": 1,
+        "output": 1,
+        "added": 0,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 1,
+        "output_occurrences": 1
+      },
+      "parameters": {
+        "weight": 0.7
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:7",
+      "sequence": 7,
+      "stage": "context_compression",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 2.46,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "counts": {
+        "input": 1,
+        "output": 1,
+        "added": 0,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 1,
+        "output_occurrences": 1
+      },
+      "parameters": {
+        "body_retained_ratio": 1,
+        "token_method": "fixture"
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:6"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:8",
+      "sequence": 8,
+      "stage": "answer_gate",
+      "status": "completed",
+      "unit": "candidate",
+      "started_ms": 2.619,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "counts": {
+        "input": 1,
+        "output": 1,
+        "added": 0,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 1,
+        "output_occurrences": 1
+      },
+      "parameters": {
+        "decision": "ANSWER"
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "retained",
+          "reason": null,
+          "input_position": 1,
+          "output_position": 1
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:7"
+      ]
+    },
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:9",
+      "sequence": 9,
+      "stage": "retrieval_context",
+      "status": "completed",
+      "unit": "evidence",
+      "started_ms": 2.774,
+      "duration_ms": null,
+      "attempt": null,
+      "input_refs": [],
+      "output_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "counts": {
+        "input": 0,
+        "output": 1,
+        "added": 1,
+        "removed": 0,
+        "merged": 0,
+        "input_occurrences": 0,
+        "output_occurrences": 1
+      },
+      "parameters": {
+        "gate": {
+          "decision": "ANSWER"
+        },
+        "submitted": false,
+        "generation_id": null
+      },
+      "decisions": [
+        {
+          "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+          "chunk_id": "release-policy:approval",
+          "action": "added",
+          "reason": null,
+          "input_position": null,
+          "output_position": 1
+        }
+      ],
+      "replay": "recorded",
+      "upstream_stage_ids": []
+    }
+  ],
+  "snapshots": {
+    "a77b3172822a33e17154b22cecfc16f83b3e69eac891dc2a0b231fe5fcc5587c": {
+      "id": "release-policy:approval",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:approval"
+      ],
+      "bm25_rank": 1,
+      "bm25_score": 9.8,
+      "text_ref": "9cdaee5c6170b4b6d96e30fa118fd868733ce9963ec09ffc83708fb6df472248"
+    },
+    "861aa0e246a374b0732771a57cc668c83c13c109a1186df7815026238158532b": {
+      "id": "release-policy:overview",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:overview"
+      ],
+      "vector_rank": 1,
+      "text_ref": "f9d21c9581951c85875b0b769e3f9ee117018df828ebc601f1d20fa59f4f03c7"
+    },
+    "896d4da8dfc66858bde1677b82daf8a8015a54b7b0a359e5dca681c6f9879ad8": {
+      "id": "release-policy:approval",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:approval"
+      ],
+      "vector_rank": 2,
+      "text_ref": "9cdaee5c6170b4b6d96e30fa118fd868733ce9963ec09ffc83708fb6df472248"
+    },
+    "d113a28325c2833c38410d26e51eccd8905d30b4cc24121fd54bd091a40ca99c": {
+      "id": "release-policy:approval",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:approval"
+      ],
+      "score": 0.03252247488101534,
+      "text_ref": "9cdaee5c6170b4b6d96e30fa118fd868733ce9963ec09ffc83708fb6df472248"
+    },
+    "92835f5c77052907467ea9a6e5bf4da120461f5537c20876182bf5943e6fc047": {
+      "id": "release-policy:overview",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:overview"
+      ],
+      "score": 0.01639344262295082,
+      "text_ref": "f9d21c9581951c85875b0b769e3f9ee117018df828ebc601f1d20fa59f4f03c7"
+    },
+    "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1": {
+      "id": "release-policy:approval",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:approval"
+      ],
+      "score": 0.03252247488101534,
+      "rerank_score": 0.92,
+      "rerank_mode": "online",
+      "text_ref": "9cdaee5c6170b4b6d96e30fa118fd868733ce9963ec09ffc83708fb6df472248"
+    },
+    "fcfc8371a6ff82457be7ba64d8c8c202f4d564ba11189c7d093ffd166daaed13": {
+      "id": "release-policy:overview",
+      "document_id": "release-policy",
+      "version": 3,
+      "build_id": "fixture-build-v3",
+      "title": "发布与回滚规范",
+      "location": {
+        "page": 2
+      },
+      "source_chunk_ids": [
+        "release-policy:overview"
+      ],
+      "score": 0.01639344262295082,
+      "rerank_score": 0.18,
+      "rerank_mode": "online",
+      "text_ref": "f9d21c9581951c85875b0b769e3f9ee117018df828ebc601f1d20fa59f4f03c7"
+    }
+  },
+  "texts": {
+    "9cdaee5c6170b4b6d96e30fa118fd868733ce9963ec09ffc83708fb6df472248": "发布前须完成代码评审、自动化测试与负责人审批。",
+    "f9d21c9581951c85875b0b769e3f9ee117018df828ebc601f1d20fa59f4f03c7": "发布管理包括版本、分支与环境管理。"
+  },
+  "candidates": {
+    "a6d8c003f5c7099bc5015daa76c549a2": {
+      "candidate_id": "a6d8c003f5c7099bc5015daa76c549a2",
+      "chunk_id": "release-policy:approval",
+      "title": "发布与回滚规范",
+      "document_id": "release-policy",
+      "origin_id": null,
+      "build_id": "fixture-build-v3",
+      "version": 3,
+      "first_seen_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:1",
+      "events": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:1",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:2",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:3",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:4",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:6",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:7",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:8",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:9"
+      ],
+      "terminal_state": "retrieval_context",
+      "selected_for_retrieval_context": true,
+      "included_in_generation_request": null,
+      "rerank_score": 0.92,
+      "last_processed_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:9",
+      "terminal_reason": null,
+      "decision_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:9",
+      "sources": [
+        "bm25",
+        "vector"
+      ],
+      "rerank_mode": "online"
+    },
+    "9f7ae8fa9e64333c859eacd10db8f28a": {
+      "candidate_id": "9f7ae8fa9e64333c859eacd10db8f28a",
+      "chunk_id": "release-policy:overview",
+      "title": "发布与回滚规范",
+      "document_id": "release-policy",
+      "origin_id": null,
+      "build_id": "fixture-build-v3",
+      "version": 3,
+      "first_seen_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:2",
+      "events": [
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:2",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:3",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:4",
+        "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5"
+      ],
+      "terminal_state": "excluded",
+      "selected_for_retrieval_context": false,
+      "included_in_generation_request": null,
+      "rerank_score": 0.18,
+      "last_processed_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5",
+      "terminal_reason": "RELEVANCE_BELOW_THRESHOLD",
+      "decision_stage": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:5",
+      "sources": [
+        "vector"
+      ],
+      "rerank_mode": "online"
+    }
+  },
+  "manifests": [
+    {
+      "stage_id": "6dd710a4-5ed6-40e5-8f6f-974ad4f2eb3e:9",
+      "kind": "retrieval_context",
+      "evidence_refs": [
+        "af3b3b6686a5ba63c302ec103708bc11f47e1ab3c898e024f9f26b8016d141b1"
+      ],
+      "gate": {
+        "decision": "ANSWER"
+      },
+      "submitted": false,
+      "generation_id": null
+    }
+  ],
+  "storage": "durable",
+  "duration_ms": 2.908,
+  "captured_bytes": 10304
+}

@@ -1,0 +1,5038 @@
+{
+  "mode": "offline_developer_contracts",
+  "pipeline_schema": 15,
+  "case_count": 13,
+  "plan_validation_rate": 1.0,
+  "requirement_retention_rate": 1.0,
+  "routing_exact_match": 1.0,
+  "model_calls": 0,
+  "unmeasured": [
+    "independent_business_accuracy",
+    "real_model_planning_quality",
+    "retrieval_gain",
+    "answer_correctness",
+    "production_latency"
+  ],
+  "cases": [
+    {
+      "id": "document_field",
+      "query": "PLAN-007 的上限是多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "9699cc8d-0f48-4472-a728-6fe89501903b",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "63e03599-a699-41e3-b478-145d721695dc",
+          "revision": 1,
+          "scope_ref": "request:63e03599-a699-41e3-b478-145d721695dc",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.23499999998603
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "63e03599-a699-41e3-b478-145d721695dc",
+              "revision": 1,
+              "scope_ref": "request:63e03599-a699-41e3-b478-145d721695dc",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.23499999998603
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "DOCUMENT_HYBRID"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "PLAN-007 的上限是多少？",
+        "resolved_query": "PLAN-007 的上限是多少？",
+        "intents": [
+          "fact",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [
+          "PLAN-007"
+        ],
+        "attributes": [
+          "limit"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "PLAN-007 的上限是多少？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "PLAN-007 的上限是多少？",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:limit"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "PLAN-007 的上限是多少？",
+            "query": "PLAN-007 的上限是多少？",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "PLAN-007 的上限是多少？",
+          "intents": [
+            "fact",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "PLAN-007 的上限是多少？",
+              "source_text": "PLAN-007 的上限是多少？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007 的上限是多少？",
+                  "start": 0,
+                  "end": 16,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 0,
+                  "end": 8,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 10,
+                  "end": 12,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "PLAN-007 的上限是多少？",
+          "normalized_query": "PLAN-007 的上限是多少？",
+          "protected_terms": [
+            "PLAN-007"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 741.362,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "document_field@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "PLAN-007 的上限是多少？",
+                "start": 0,
+                "end": 16,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "current_owner",
+      "query": "当前项目负责人是谁？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "7edb9bb8-76e8-4f72-9f69-e61a59946e65",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "59b9443c-cb07-437e-848a-e391b6a37e02",
+          "revision": 1,
+          "scope_ref": "request:59b9443c-cb07-437e-848a-e391b6a37e02",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "50716e0d58c0a15ecc671fdb0d0ee846bc8ad331293ae1f5b441888b80d06096",
+          "capability_ids": [
+            "project.owner"
+          ],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "59b9443c-cb07-437e-848a-e391b6a37e02",
+              "revision": 1,
+              "scope_ref": "request:59b9443c-cb07-437e-848a-e391b6a37e02",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "50716e0d58c0a15ecc671fdb0d0ee846bc8ad331293ae1f5b441888b80d06096",
+              "capability_ids": [
+                "project.owner"
+              ],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "AUTHORIZED_STRUCTURED_READ"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "当前项目负责人是谁？",
+        "resolved_query": "当前项目负责人是谁？",
+        "intents": [
+          "fact"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [],
+        "attributes": [
+          "owner"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "structured",
+        "structured_fields": [
+          "owner"
+        ],
+        "subqueries": [
+          {
+            "query": "当前项目负责人是谁？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "当前项目负责人是谁？\n",
+            "entity": "*",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "*:owner"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "当前项目负责人是谁？",
+            "query": "当前项目负责人是谁？\n",
+            "entity": {
+              "value": "*",
+              "entity_type": "project",
+              "binding": "authorized_scope",
+              "canonical_id": null
+            },
+            "attributes": [
+              "owner"
+            ],
+            "operation": "read",
+            "data_nature": "business_record",
+            "execution_path": "STRUCTURED_READ",
+            "status": "READY",
+            "capability_ids": [
+              "project.owner"
+            ],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": false,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "AUTHORIZED_STRUCTURED_READ",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "REGISTERED_CAPABILITY",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "*",
+            "attribute": "owner",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "当前项目负责人是谁？",
+          "intents": [
+            "fact"
+          ],
+          "entities": [],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [],
+              "attribute": "owner",
+              "original_attribute": "负责人",
+              "intents": [
+                "fact"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "当前项目负责人是谁？",
+              "source_text": "当前项目负责人是谁？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "当前项目负责人是谁？",
+                  "start": 0,
+                  "end": 10,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "负责人",
+                  "start": 4,
+                  "end": 7,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "当前项目负责人是谁？",
+          "normalized_query": "当前项目负责人是谁？",
+          "protected_terms": [],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact"
+            ],
+            "final_intents": [
+              "fact"
+            ],
+            "protected_terms": [],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 5.343,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "当前项目负责人是谁？",
+                "start": 0,
+                "end": 10,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "task_count",
+      "query": "当前项目逾期任务有多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "752dd7a0-799f-492b-a2d6-46628597bd79",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "09cb8bc6-952e-431b-8095-2a61a32c2d71",
+          "revision": 1,
+          "scope_ref": "request:09cb8bc6-952e-431b-8095-2a61a32c2d71",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "6f378549adc42bf60d2d8637a467866330bc503dfd1411ad44bfe9597942a874",
+          "capability_ids": [
+            "task.tasks"
+          ],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "09cb8bc6-952e-431b-8095-2a61a32c2d71",
+              "revision": 1,
+              "scope_ref": "request:09cb8bc6-952e-431b-8095-2a61a32c2d71",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "6f378549adc42bf60d2d8637a467866330bc503dfd1411ad44bfe9597942a874",
+              "capability_ids": [
+                "task.tasks"
+              ],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "AUTHORIZED_STRUCTURED_READ"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "当前项目逾期任务有多少？",
+        "resolved_query": "当前项目逾期任务有多少？",
+        "intents": [
+          "fact"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [],
+        "attributes": [
+          "tasks"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [
+            {
+              "kind": "literal",
+              "text": "当前项目逾期任务有多少？"
+            }
+          ],
+          "expression": "当前项目逾期任务有多少？"
+        },
+        "completeness_required": false,
+        "route": "structured",
+        "structured_fields": [
+          "tasks"
+        ],
+        "subqueries": [
+          {
+            "query": "当前项目逾期任务有多少？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "当前项目逾期任务有多少？\n当前项目逾期任务有多少？",
+            "entity": "*",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "*:tasks"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "当前项目逾期任务有多少？",
+            "query": "当前项目逾期任务有多少？\n当前项目逾期任务有多少？",
+            "entity": {
+              "value": "*",
+              "entity_type": "task",
+              "binding": "authorized_scope",
+              "canonical_id": null
+            },
+            "attributes": [
+              "tasks"
+            ],
+            "operation": "count",
+            "data_nature": "business_record",
+            "execution_path": "STRUCTURED_READ",
+            "status": "READY",
+            "capability_ids": [
+              "task.tasks"
+            ],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": false,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "AUTHORIZED_STRUCTURED_READ",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "REGISTERED_CAPABILITY",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "*",
+            "attribute": "tasks",
+            "evidence_type": "aggregate",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [
+              "H1"
+            ],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "当前项目逾期任务有多少？",
+          "intents": [
+            "fact"
+          ],
+          "entities": [],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [],
+              "attribute": "tasks",
+              "original_attribute": "任务",
+              "intents": [
+                "fact"
+              ],
+              "constraint_ids": [
+                "H1"
+              ],
+              "require_exhaustive": false,
+              "query": "当前项目逾期任务有多少？",
+              "source_text": "当前项目逾期任务有多少？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "当前项目逾期任务有多少？",
+                  "start": 0,
+                  "end": 12,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "任务",
+                  "start": 6,
+                  "end": 8,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "count"
+            }
+          ],
+          "constraints": [
+            {
+              "constraint_id": "H1",
+              "kind": "condition",
+              "text": "当前项目逾期任务有多少？",
+              "source_id": "current",
+              "logic": "UNSPECIFIED"
+            }
+          ],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "当前项目逾期任务有多少？",
+          "normalized_query": "当前项目逾期任务有多少？",
+          "protected_terms": [],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact"
+            ],
+            "final_intents": [
+              "fact"
+            ],
+            "protected_terms": [],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 10.71,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "当前项目逾期任务有多少？",
+                "start": 0,
+                "end": 12,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "project_task_count",
+      "query": "XL-99999 当前逾期任务有几项？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "6185a5cd-e431-4843-bfe2-849734d45636",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "90cd9747-ee98-4411-8041-7e558a961cbc",
+          "revision": 1,
+          "scope_ref": "request:90cd9747-ee98-4411-8041-7e558a961cbc",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "6f378549adc42bf60d2d8637a467866330bc503dfd1411ad44bfe9597942a874",
+          "capability_ids": [
+            "task.tasks"
+          ],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.98499999998603
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "90cd9747-ee98-4411-8041-7e558a961cbc",
+              "revision": 1,
+              "scope_ref": "request:90cd9747-ee98-4411-8041-7e558a961cbc",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "6f378549adc42bf60d2d8637a467866330bc503dfd1411ad44bfe9597942a874",
+              "capability_ids": [
+                "task.tasks"
+              ],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.98499999998603
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "AUTHORIZED_STRUCTURED_READ"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "XL-99999 当前逾期任务有几项？",
+        "resolved_query": "XL-99999 当前逾期任务有几项？",
+        "intents": [
+          "fact",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [
+          "XL-99999"
+        ],
+        "attributes": [
+          "tasks"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [
+            {
+              "kind": "literal",
+              "text": "XL-99999 当前逾期任务有几项？"
+            }
+          ],
+          "expression": "XL-99999 当前逾期任务有几项？"
+        },
+        "completeness_required": false,
+        "route": "structured",
+        "structured_fields": [
+          "tasks"
+        ],
+        "subqueries": [
+          {
+            "query": "XL-99999 当前逾期任务有几项？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "XL-99999 当前逾期任务有几项？\nXL-99999 当前逾期任务有几项？",
+            "entity": "XL-99999",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "XL-99999:tasks"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "XL-99999 当前逾期任务有几项？",
+            "query": "XL-99999 当前逾期任务有几项？\nXL-99999 当前逾期任务有几项？",
+            "entity": {
+              "value": "XL-99999",
+              "entity_type": "project",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "tasks"
+            ],
+            "operation": "count",
+            "data_nature": "business_record",
+            "execution_path": "STRUCTURED_READ",
+            "status": "READY",
+            "capability_ids": [
+              "task.tasks"
+            ],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "AUTHORIZED_STRUCTURED_READ",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "REGISTERED_CAPABILITY",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "XL-99999",
+            "attribute": "tasks",
+            "evidence_type": "aggregate",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [
+              "H1"
+            ],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "XL-99999 当前逾期任务有几项？",
+          "intents": [
+            "fact",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "XL-99999",
+              "entity_type": "project",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "tasks",
+              "original_attribute": "任务",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [
+                "H1"
+              ],
+              "require_exhaustive": false,
+              "query": "XL-99999 当前逾期任务有几项？",
+              "source_text": "XL-99999 当前逾期任务有几项？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "XL-99999 当前逾期任务有几项？",
+                  "start": 0,
+                  "end": 19,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "XL-99999",
+                  "start": 0,
+                  "end": 8,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "任务",
+                  "start": 13,
+                  "end": 15,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "count"
+            }
+          ],
+          "constraints": [
+            {
+              "constraint_id": "H1",
+              "kind": "condition",
+              "text": "XL-99999 当前逾期任务有几项？",
+              "source_id": "current",
+              "logic": "UNSPECIFIED"
+            }
+          ],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "XL-99999 当前逾期任务有几项？",
+          "normalized_query": "XL-99999 当前逾期任务有几项？",
+          "protected_terms": [
+            "XL-99999"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier"
+            ],
+            "protected_terms": [
+              "XL-99999"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 5.051,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "XL-99999 当前逾期任务有几项？",
+                "start": 0,
+                "end": 19,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "comparison",
+      "query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "7f9b569f-51ec-4d7f-a45f-425ae9ed6a4f",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "934aafd2-413f-4c43-8b7e-90ac8b38b688",
+          "revision": 1,
+          "scope_ref": "request:934aafd2-413f-4c43-8b7e-90ac8b38b688",
+          "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 192,
+              "context_tokens": 1800,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "934aafd2-413f-4c43-8b7e-90ac8b38b688",
+              "revision": 1,
+              "scope_ref": "request:934aafd2-413f-4c43-8b7e-90ac8b38b688",
+              "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 192,
+                  "context_tokens": 1800,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 2
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "DOCUMENT_HYBRID"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+        "resolved_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+        "intents": [
+          "fact",
+          "comparison",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [
+          "PLAN-007",
+          "PLAN-008"
+        ],
+        "attributes": [
+          "limit"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "比较 PLAN-007 和  的额度上限",
+            "entity": "PLAN-007",
+            "purpose": "comparison"
+          },
+          {
+            "query": "比较  和 PLAN-008 的额度上限",
+            "entity": "PLAN-008",
+            "purpose": "comparison"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:limit",
+          "PLAN-008:limit"
+        ],
+        "budget": {
+          "recall": 60,
+          "rerank": 96,
+          "units": 64,
+          "structural_units": 64,
+          "context_tokens": 1800,
+          "repair_rounds": 2
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+            "query": "比较 PLAN-007 和  的额度上限",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 60,
+              "rerank": 48,
+              "context_token_hint": 900,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          },
+          {
+            "task_id": "T002",
+            "target_id": "Q2",
+            "original_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+            "query": "比较  和 PLAN-008 的额度上限",
+            "entity": {
+              "value": "PLAN-008",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R002"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 60,
+              "rerank": 48,
+              "context_token_hint": 900,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          },
+          {
+            "requirement_id": "R002",
+            "target_id": "Q2",
+            "entity": "PLAN-008",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 192,
+          "max_context_tokens": 1800,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+          "intents": [
+            "fact",
+            "comparison",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            },
+            {
+              "entity_id": "E2",
+              "value": "PLAN-008",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "comparison",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "比较 PLAN-007 和  的额度上限",
+              "source_text": "比较 PLAN-007 和 PLAN-008 的额度上限",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "比较 PLAN-007 和 PLAN-008 的额度上限",
+                  "start": 0,
+                  "end": 28,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 3,
+                  "end": 11,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 26,
+                  "end": 28,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            },
+            {
+              "target_id": "Q2",
+              "entity_ids": [
+                "E2"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "comparison",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "比较  和 PLAN-008 的额度上限",
+              "source_text": "比较 PLAN-007 和 PLAN-008 的额度上限",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "比较 PLAN-007 和 PLAN-008 的额度上限",
+                  "start": 0,
+                  "end": 28,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-008",
+                  "start": 14,
+                  "end": 22,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 26,
+                  "end": 28,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+          "normalized_query": "比较 PLAN-007 和 PLAN-008 的额度上限",
+          "protected_terms": [
+            "PLAN-007",
+            "PLAN-008"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "comparison",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "comparison",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007",
+              "PLAN-008"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 7.48,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "shared_comparison@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "比较 PLAN-007 和 PLAN-008 的额度上限",
+                "start": 0,
+                "end": 28,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "enumeration",
+      "query": "PLAN-007 的全部适用条件有哪些？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "1dcf95ba-62a8-4a2b-a636-df0198fa35c7",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "5b1346bb-0ac3-4db9-a129-66d20810b6df",
+          "revision": 1,
+          "scope_ref": "request:5b1346bb-0ac3-4db9-a129-66d20810b6df",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 192,
+              "context_tokens": 1800,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.98399999999674
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "5b1346bb-0ac3-4db9-a129-66d20810b6df",
+              "revision": 1,
+              "scope_ref": "request:5b1346bb-0ac3-4db9-a129-66d20810b6df",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 192,
+                  "context_tokens": 1800,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.98399999999674
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 4
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "BOUNDED_ENUMERATION"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "PLAN-007 的全部适用条件有哪些？",
+        "resolved_query": "PLAN-007 的全部适用条件有哪些？",
+        "intents": [
+          "fact",
+          "enumeration",
+          "condition",
+          "identifier"
+        ],
+        "query_kinds": [
+          "explanation"
+        ],
+        "entities": [
+          "PLAN-007"
+        ],
+        "attributes": [
+          "condition"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": true,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "PLAN-007 的全部适用条件有哪些？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "PLAN-007 的全部适用条件有哪些？",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:condition",
+          "PLAN-007:applicability",
+          "PLAN-007:restriction",
+          "PLAN-007:exception"
+        ],
+        "budget": {
+          "recall": 60,
+          "rerank": 96,
+          "units": 64,
+          "structural_units": 64,
+          "context_tokens": 1800,
+          "repair_rounds": 2
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "PLAN-007 的全部适用条件有哪些？",
+            "query": "PLAN-007 的全部适用条件有哪些？",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "condition"
+            ],
+            "operation": "rules",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001",
+              "R002",
+              "R003",
+              "R004"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": true,
+            "expand_rule_context": true,
+            "require_exhaustive": true,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "BOUNDED_ENUMERATION",
+            "allocation": {
+              "recall": 60,
+              "rerank": 96,
+              "context_token_hint": 1800,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "condition",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": true,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          },
+          {
+            "requirement_id": "R002",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "applicability",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "planning_policy"
+          },
+          {
+            "requirement_id": "R003",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "restriction",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "planning_policy"
+          },
+          {
+            "requirement_id": "R004",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "exception",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "planning_policy"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 192,
+          "max_context_tokens": 1800,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "PLAN-007 的全部适用条件有哪些？",
+          "intents": [
+            "fact",
+            "enumeration",
+            "condition",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "condition",
+              "original_attribute": "适用条件",
+              "intents": [
+                "fact",
+                "enumeration",
+                "condition",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": true,
+              "query": "PLAN-007 的全部适用条件有哪些？",
+              "source_text": "PLAN-007 的全部适用条件有哪些？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007 的全部适用条件有哪些？",
+                  "start": 0,
+                  "end": 20,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 0,
+                  "end": 8,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "适用条件",
+                  "start": 12,
+                  "end": 16,
+                  "role": "attribute"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007 的全部适用条件有哪些？",
+                  "start": 0,
+                  "end": 20,
+                  "role": "completeness"
+                }
+              ],
+              "query_kind": "rules",
+              "data_nature": "document_evidence",
+              "operation": "rules"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "PLAN-007 的全部适用条件有哪些？",
+          "normalized_query": "PLAN-007 的全部适用条件有哪些？",
+          "protected_terms": [
+            "PLAN-007"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "enumeration",
+              "condition",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "enumeration",
+              "condition",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 6.372,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "document_field@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "PLAN-007 的全部适用条件有哪些？",
+                "start": 0,
+                "end": 20,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "reason",
+      "query": "为什么 PLAN-007 需要审批？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "aa43cb62-0fc5-4ab5-931d-ecba895ee13c",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "51881087-1519-4659-a510-85de48a30de1",
+          "revision": 1,
+          "scope_ref": "request:51881087-1519-4659-a510-85de48a30de1",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 144,
+              "context_tokens": 1800,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "51881087-1519-4659-a510-85de48a30de1",
+              "revision": 1,
+              "scope_ref": "request:51881087-1519-4659-a510-85de48a30de1",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 144,
+                  "context_tokens": 1800,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "DOCUMENT_HYBRID"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "为什么 PLAN-007 需要审批？",
+        "resolved_query": "为什么 PLAN-007 需要审批？",
+        "intents": [
+          "fact",
+          "reason",
+          "identifier"
+        ],
+        "query_kinds": [
+          "reason"
+        ],
+        "entities": [
+          "PLAN-007"
+        ],
+        "attributes": [],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "为什么 PLAN-007 需要审批？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "为什么 PLAN-007 需要审批？",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:causal_evidence"
+        ],
+        "budget": {
+          "recall": 40,
+          "rerank": 48,
+          "units": 16,
+          "structural_units": 12,
+          "context_tokens": 1800,
+          "repair_rounds": 2
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "为什么 PLAN-007 需要审批？",
+            "query": "为什么 PLAN-007 需要审批？",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "fact"
+            ],
+            "operation": "explain",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 40,
+              "rerank": 48,
+              "context_token_hint": 1800,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "causal_evidence",
+            "evidence_type": "causal_evidence",
+            "required": true,
+            "critical": true,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 144,
+          "max_context_tokens": 1800,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "为什么 PLAN-007 需要审批？",
+          "intents": [
+            "fact",
+            "reason",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "fact",
+              "original_attribute": "",
+              "intents": [
+                "fact",
+                "reason",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "为什么 PLAN-007 需要审批？",
+              "source_text": "为什么 PLAN-007 需要审批？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "为什么 PLAN-007 需要审批？",
+                  "start": 0,
+                  "end": 18,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 4,
+                  "end": 12,
+                  "role": "entity"
+                }
+              ],
+              "query_kind": "reason",
+              "data_nature": "document_evidence",
+              "operation": "explain"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "为什么 PLAN-007 需要审批？",
+          "normalized_query": "为什么 PLAN-007 需要审批？",
+          "protected_terms": [
+            "PLAN-007"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "reason",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "reason",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 2.571,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "document_reason@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "为什么 PLAN-007 需要审批？",
+                "start": 0,
+                "end": 18,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "history",
+      "query": "PLAN-007 V2 的上限是多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "0c41a2ad-0035-4675-b58a-5a95bdb63bb3",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "c8876e2a-dbe5-4f49-aa9e-c7de0437d04d",
+          "revision": 1,
+          "scope_ref": "request:c8876e2a-dbe5-4f49-aa9e-c7de0437d04d",
+          "version_policy_ref": "selection:83921b75535e61783219e79e03b066c05fe12d3835f0017ff92c89c2d16fc341",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "c8876e2a-dbe5-4f49-aa9e-c7de0437d04d",
+              "revision": 1,
+              "scope_ref": "request:c8876e2a-dbe5-4f49-aa9e-c7de0437d04d",
+              "version_policy_ref": "selection:83921b75535e61783219e79e03b066c05fe12d3835f0017ff92c89c2d16fc341",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "DOCUMENT_BM25"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "PLAN-007 V2 的上限是多少？",
+        "resolved_query": "PLAN-007 V2 的上限是多少？",
+        "intents": [
+          "fact",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [
+          "PLAN-007"
+        ],
+        "attributes": [
+          "limit"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "version",
+          "versions": [
+            2
+          ],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "PLAN-007 V2 的上限是多少？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "PLAN-007 V2 的上限是多少？",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:limit"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "PLAN-007 V2 的上限是多少？",
+            "query": "PLAN-007 V2 的上限是多少？",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "source_version",
+              "versions": [
+                2
+              ],
+              "dates": [],
+              "literal": "PLAN-007 V2 的上限是多少？\nPLAN-007 V2 的上限是多少？"
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_BM25",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "source_version",
+              "versions": [
+                2
+              ],
+              "dates": [],
+              "literal": "PLAN-007 V2 的上限是多少？\nPLAN-007 V2 的上限是多少？"
+            },
+            "constraint_ids": [
+              "H1"
+            ],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "PLAN-007 V2 的上限是多少？",
+          "intents": [
+            "fact",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [
+                "H1"
+              ],
+              "require_exhaustive": false,
+              "query": "PLAN-007 V2 的上限是多少？",
+              "source_text": "PLAN-007 V2 的上限是多少？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007 V2 的上限是多少？",
+                  "start": 0,
+                  "end": 19,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 0,
+                  "end": 8,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 13,
+                  "end": 15,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            }
+          ],
+          "constraints": [
+            {
+              "constraint_id": "H1",
+              "kind": "version",
+              "text": "PLAN-007 V2 的上限是多少？",
+              "source_id": "current",
+              "logic": "UNSPECIFIED"
+            }
+          ],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "PLAN-007 V2 的上限是多少？",
+          "normalized_query": "PLAN-007 V2 的上限是多少？",
+          "protected_terms": [
+            "PLAN-007",
+            "V2"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007",
+              "V2"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 3.993,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "document_field@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "PLAN-007 V2 的上限是多少？",
+                "start": 0,
+                "end": 19,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "unknown_field",
+      "query": "当前项目字段 `support_level` 的当前值是多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "c5030007-1831-4119-94e4-965106c7ed22",
+        "revision": 1,
+        "status": "PARTIAL",
+        "planning_context": {
+          "request_id": "665d3d5e-c8b3-447d-921e-d77cba088301",
+          "revision": 1,
+          "scope_ref": "request:665d3d5e-c8b3-447d-921e-d77cba088301",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "665d3d5e-c8b3-447d-921e-d77cba088301",
+              "revision": 1,
+              "scope_ref": "request:665d3d5e-c8b3-447d-921e-d77cba088301",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": []
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "当前项目字段 `support_level` 的当前值是多少？",
+        "resolved_query": "当前项目字段 `support_level` 的当前值是多少？",
+        "intents": [
+          "fact",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [],
+        "attributes": [
+          "support_level"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "当前项目字段 `support_level` 的当前值是多少？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "当前项目字段 `support_level` 的当前值是多少？\n",
+            "entity": "*",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "*:support_level"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "当前项目字段 `support_level` 的当前值是多少？",
+            "query": "当前项目字段 `support_level` 的当前值是多少？\n",
+            "entity": {
+              "value": "*",
+              "entity_type": "project",
+              "binding": "authorized_scope",
+              "canonical_id": null
+            },
+            "attributes": [
+              "support_level"
+            ],
+            "operation": "read",
+            "data_nature": "business_record",
+            "execution_path": null,
+            "status": "CAPABILITY_UNAVAILABLE",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": false,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": null,
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "UNREGISTERED_CAPABILITY",
+            "message": "当前数据源不支持该字段或时间范围，不能以其他字段或文档值代替。"
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "*",
+            "attribute": "support_level",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "当前项目字段 `support_level` 的当前值是多少？",
+          "intents": [
+            "fact",
+            "identifier"
+          ],
+          "entities": [],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [],
+              "attribute": "support_level",
+              "original_attribute": "support_level",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "当前项目字段 `support_level` 的当前值是多少？",
+              "source_text": "当前项目字段 `support_level` 的当前值是多少？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "当前项目字段 `support_level` 的当前值是多少？",
+                  "start": 0,
+                  "end": 31,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "support_level",
+                  "start": 8,
+                  "end": 21,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "当前项目字段 `support_level` 的当前值是多少？",
+          "normalized_query": "当前项目字段 `support_level` 的当前值是多少？",
+          "protected_terms": [
+            "support_level"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier"
+            ],
+            "protected_terms": [
+              "support_level"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 5.258,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "当前项目字段 `support_level` 的当前值是多少？",
+                "start": 0,
+                "end": 31,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "mixed",
+      "query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "4bc615bd-3505-462c-95b8-2e68871ad360",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "c5825298-f49c-4759-a04c-d36168de1e61",
+          "revision": 1,
+          "scope_ref": "request:c5825298-f49c-4759-a04c-d36168de1e61",
+          "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+          "capability_snapshot": "50716e0d58c0a15ecc671fdb0d0ee846bc8ad331293ae1f5b441888b80d06096",
+          "capability_ids": [
+            "project.owner"
+          ],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.98399999999674
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "c5825298-f49c-4759-a04c-d36168de1e61",
+              "revision": 1,
+              "scope_ref": "request:c5825298-f49c-4759-a04c-d36168de1e61",
+              "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+              "capability_snapshot": "50716e0d58c0a15ecc671fdb0d0ee846bc8ad331293ae1f5b441888b80d06096",
+              "capability_ids": [
+                "project.owner"
+              ],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.98399999999674
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 2
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "AUTHORIZED_STRUCTURED_READ",
+              "DOCUMENT_HYBRID"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+        "resolved_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+        "intents": [
+          "fact",
+          "identifier"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [
+          "PLAN-007"
+        ],
+        "attributes": [
+          "owner",
+          "limit"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "identifier_hybrid",
+        "structured_fields": [
+          "owner"
+        ],
+        "subqueries": [
+          {
+            "query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "当前项目负责人是谁\n",
+            "entity": "*",
+            "purpose": "resolved"
+          },
+          {
+            "query": "及 PLAN-007 的上限是多少？",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "*:owner",
+          "PLAN-007:limit"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+            "query": "当前项目负责人是谁\n",
+            "entity": {
+              "value": "*",
+              "entity_type": "project",
+              "binding": "authorized_scope",
+              "canonical_id": null
+            },
+            "attributes": [
+              "owner"
+            ],
+            "operation": "read",
+            "data_nature": "business_record",
+            "execution_path": "STRUCTURED_READ",
+            "status": "READY",
+            "capability_ids": [
+              "project.owner"
+            ],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": false,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "AUTHORIZED_STRUCTURED_READ",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 600,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "REGISTERED_CAPABILITY",
+            "message": ""
+          },
+          {
+            "task_id": "T002",
+            "target_id": "Q2",
+            "original_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+            "query": "及 PLAN-007 的上限是多少？",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R002"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 600,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "*",
+            "attribute": "owner",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          },
+          {
+            "requirement_id": "R002",
+            "target_id": "Q2",
+            "entity": "PLAN-007",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+          "intents": [
+            "fact",
+            "identifier"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [],
+              "attribute": "owner",
+              "original_attribute": "负责人",
+              "intents": [
+                "fact"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "当前项目负责人是谁",
+              "source_text": "当前项目负责人是谁",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "当前项目负责人是谁",
+                  "start": 0,
+                  "end": 9,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "负责人",
+                  "start": 4,
+                  "end": 7,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "read"
+            },
+            {
+              "target_id": "Q2",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "及 PLAN-007 的上限是多少？",
+              "source_text": "及 PLAN-007 的上限是多少？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "及 PLAN-007 的上限是多少？",
+                  "start": 11,
+                  "end": 29,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 13,
+                  "end": 21,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 23,
+                  "end": 25,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+          "normalized_query": "当前项目负责人是谁，以及 PLAN-007 的上限是多少？",
+          "protected_terms": [
+            "PLAN-007"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier"
+            ],
+            "protected_terms": [
+              "PLAN-007"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 7.735,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3",
+              "document_field@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "当前项目负责人是谁",
+                "start": 0,
+                "end": 9,
+                "role": "relationship"
+              },
+              {
+                "source_id": "current",
+                "quote": "及 PLAN-007 的上限是多少？",
+                "start": 11,
+                "end": 29,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "unsupported_fact",
+      "query": "当前项目实际上线日期是什么？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "6e27359d-56e9-41b4-96fe-70f9e08dc529",
+        "revision": 1,
+        "status": "PARTIAL",
+        "planning_context": {
+          "request_id": "4ac05561-6bd2-4f60-af6f-77cd64e54bfc",
+          "revision": 1,
+          "scope_ref": "request:4ac05561-6bd2-4f60-af6f-77cd64e54bfc",
+          "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.985000000015134
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "4ac05561-6bd2-4f60-af6f-77cd64e54bfc",
+              "revision": 1,
+              "scope_ref": "request:4ac05561-6bd2-4f60-af6f-77cd64e54bfc",
+              "version_policy_ref": "selection:5efc11867550290a2842ff36d8ebcd7da8746dd8dc4663a9e328aeca60fe179b",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.985000000015134
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 1
+          },
+          {
+            "stage": "rule_planning",
+            "templates": []
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "当前项目实际上线日期是什么？",
+        "resolved_query": "当前项目实际上线日期是什么？",
+        "intents": [
+          "fact"
+        ],
+        "query_kinds": [
+          "field_value"
+        ],
+        "entities": [],
+        "attributes": [
+          "actual_go_live_date"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "当前项目实际上线日期是什么？",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "当前项目实际上线日期是什么？\n",
+            "entity": "*",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "*:actual_go_live_date"
+        ],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "当前项目实际上线日期是什么？",
+            "query": "当前项目实际上线日期是什么？\n",
+            "entity": {
+              "value": "*",
+              "entity_type": "project",
+              "binding": "authorized_scope",
+              "canonical_id": null
+            },
+            "attributes": [
+              "actual_go_live_date"
+            ],
+            "operation": "read",
+            "data_nature": "business_record",
+            "execution_path": null,
+            "status": "CAPABILITY_UNAVAILABLE",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": false,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": null,
+            "allocation": {
+              "recall": 30,
+              "rerank": 32,
+              "context_token_hint": 1200,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "UNREGISTERED_CAPABILITY",
+            "message": "当前数据源不支持该字段或时间范围，不能以其他字段或文档值代替。"
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "*",
+            "attribute": "actual_go_live_date",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "当前项目实际上线日期是什么？",
+          "intents": [
+            "fact"
+          ],
+          "entities": [],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [],
+              "attribute": "actual_go_live_date",
+              "original_attribute": "实际上线日期",
+              "intents": [
+                "fact"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "当前项目实际上线日期是什么？",
+              "source_text": "当前项目实际上线日期是什么？",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "当前项目实际上线日期是什么？",
+                  "start": 0,
+                  "end": 14,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "实际上线日期",
+                  "start": 4,
+                  "end": 10,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "business_record",
+              "operation": "read"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "当前项目实际上线日期是什么？",
+          "normalized_query": "当前项目实际上线日期是什么？",
+          "protected_terms": [],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact"
+            ],
+            "final_intents": [
+              "fact"
+            ],
+            "protected_terms": [],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 3.046,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "record_projection@3"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "当前项目实际上线日期是什么？",
+                "start": 0,
+                "end": 14,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "independent_targets",
+      "query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "0e35aed8-5277-4a01-ae61-1954546c5ad0",
+        "revision": 1,
+        "status": "READY",
+        "planning_context": {
+          "request_id": "08114e1f-5f31-48fb-b2dd-fa5603906f0e",
+          "revision": 1,
+          "scope_ref": "request:08114e1f-5f31-48fb-b2dd-fa5603906f0e",
+          "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 192,
+              "context_tokens": 1800,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 44.98399999999674
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "08114e1f-5f31-48fb-b2dd-fa5603906f0e",
+              "revision": 1,
+              "scope_ref": "request:08114e1f-5f31-48fb-b2dd-fa5603906f0e",
+              "version_policy_ref": "selection:976c8a8cc3132a228702f42c071c42a8be4216e3b436bc419d6943db0ac5252d",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 192,
+                  "context_tokens": 1800,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 44.98399999999674
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 4
+          },
+          {
+            "stage": "rule_planning",
+            "templates": [
+              "BOUNDED_ENUMERATION",
+              "DOCUMENT_HYBRID"
+            ]
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+        "resolved_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+        "intents": [
+          "fact",
+          "identifier",
+          "enumeration",
+          "condition"
+        ],
+        "query_kinds": [
+          "field_value",
+          "explanation"
+        ],
+        "entities": [
+          "PLAN-007",
+          "PLAN-008"
+        ],
+        "attributes": [
+          "limit",
+          "exception"
+        ],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": true,
+        "route": "identifier_hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+            "entity": "",
+            "purpose": "original"
+          },
+          {
+            "query": "查询 PLAN-007 的上限",
+            "entity": "PLAN-007",
+            "purpose": "resolved"
+          },
+          {
+            "query": "及 PLAN-008 的全部例外条款",
+            "entity": "PLAN-008",
+            "purpose": "resolved"
+          }
+        ],
+        "evidence_requirements": [
+          "PLAN-007:limit",
+          "PLAN-008:exception",
+          "PLAN-008:applicability",
+          "PLAN-008:restriction"
+        ],
+        "budget": {
+          "recall": 60,
+          "rerank": 96,
+          "units": 64,
+          "structural_units": 64,
+          "context_tokens": 1800,
+          "repair_rounds": 2
+        },
+        "parser": "rules",
+        "clarification": "",
+        "tasks": [
+          {
+            "task_id": "T001",
+            "target_id": "Q1",
+            "original_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+            "query": "查询 PLAN-007 的上限",
+            "entity": {
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "limit"
+            ],
+            "operation": "read",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R001"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": false,
+            "expand_rule_context": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "DOCUMENT_HYBRID",
+            "allocation": {
+              "recall": 60,
+              "rerank": 48,
+              "context_token_hint": 900,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          },
+          {
+            "task_id": "T002",
+            "target_id": "Q2",
+            "original_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+            "query": "及 PLAN-008 的全部例外条款",
+            "entity": {
+              "value": "PLAN-008",
+              "entity_type": "policy",
+              "binding": "explicit",
+              "canonical_id": null
+            },
+            "attributes": [
+              "exception"
+            ],
+            "operation": "rules",
+            "data_nature": "document_evidence",
+            "execution_path": "DOCUMENT_HYBRID",
+            "status": "READY",
+            "capability_ids": [],
+            "requirement_ids": [
+              "R002",
+              "R003",
+              "R004"
+            ],
+            "exact_entity_constraint": true,
+            "include_shared_rules": true,
+            "expand_rule_context": true,
+            "require_exhaustive": true,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "depends_on": [],
+            "query_variants": [],
+            "strategy": "BOUNDED_ENUMERATION",
+            "allocation": {
+              "recall": 60,
+              "rerank": 48,
+              "context_token_hint": 900,
+              "max_query_variants": 0
+            },
+            "input_bindings": [],
+            "reason_code": "DOCUMENT_EVIDENCE",
+            "message": ""
+          }
+        ],
+        "requirements": [
+          {
+            "requirement_id": "R001",
+            "target_id": "Q1",
+            "entity": "PLAN-007",
+            "attribute": "limit",
+            "evidence_type": "field_value",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          },
+          {
+            "requirement_id": "R002",
+            "target_id": "Q2",
+            "entity": "PLAN-008",
+            "attribute": "exception",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": true,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "query_target"
+          },
+          {
+            "requirement_id": "R003",
+            "target_id": "Q2",
+            "entity": "PLAN-008",
+            "attribute": "applicability",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "planning_policy"
+          },
+          {
+            "requirement_id": "R004",
+            "target_id": "Q2",
+            "entity": "PLAN-008",
+            "attribute": "restriction",
+            "evidence_type": "policy_clause",
+            "required": true,
+            "critical": false,
+            "require_exhaustive": false,
+            "temporal_scope": {
+              "mode": "current",
+              "versions": [],
+              "dates": [],
+              "literal": ""
+            },
+            "constraint_ids": [],
+            "derived_from": "planning_policy"
+          }
+        ],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 192,
+          "max_context_tokens": 1800,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+          "intents": [
+            "fact",
+            "identifier",
+            "enumeration",
+            "condition"
+          ],
+          "entities": [
+            {
+              "entity_id": "E1",
+              "value": "PLAN-007",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            },
+            {
+              "entity_id": "E2",
+              "value": "PLAN-008",
+              "entity_type": "policy",
+              "role": "target",
+              "source_id": "current"
+            }
+          ],
+          "targets": [
+            {
+              "target_id": "Q1",
+              "entity_ids": [
+                "E1"
+              ],
+              "attribute": "limit",
+              "original_attribute": "上限",
+              "intents": [
+                "fact",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": false,
+              "query": "查询 PLAN-007 的上限",
+              "source_text": "查询 PLAN-007 的上限",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "查询 PLAN-007 的上限",
+                  "start": 0,
+                  "end": 15,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-007",
+                  "start": 3,
+                  "end": 11,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "上限",
+                  "start": 13,
+                  "end": 15,
+                  "role": "attribute"
+                }
+              ],
+              "query_kind": "field_value",
+              "data_nature": "document_evidence",
+              "operation": "read"
+            },
+            {
+              "target_id": "Q2",
+              "entity_ids": [
+                "E2"
+              ],
+              "attribute": "exception",
+              "original_attribute": "例外条款",
+              "intents": [
+                "fact",
+                "enumeration",
+                "condition",
+                "identifier"
+              ],
+              "constraint_ids": [],
+              "require_exhaustive": true,
+              "query": "及 PLAN-008 的全部例外条款",
+              "source_text": "及 PLAN-008 的全部例外条款",
+              "grounding_refs": [
+                {
+                  "source_id": "current",
+                  "quote": "及 PLAN-008 的全部例外条款",
+                  "start": 17,
+                  "end": 35,
+                  "role": "relationship"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "PLAN-008",
+                  "start": 19,
+                  "end": 27,
+                  "role": "entity"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "例外条款",
+                  "start": 31,
+                  "end": 35,
+                  "role": "attribute"
+                },
+                {
+                  "source_id": "current",
+                  "quote": "及 PLAN-008 的全部例外条款",
+                  "start": 17,
+                  "end": 35,
+                  "role": "completeness"
+                }
+              ],
+              "query_kind": "rules",
+              "data_nature": "document_evidence",
+              "operation": "rules"
+            }
+          ],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [],
+          "requires_clarification": false,
+          "clarification_question": null,
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+          "normalized_query": "查询 PLAN-007 的上限，以及 PLAN-008 的全部例外条款。",
+          "protected_terms": [
+            "PLAN-007",
+            "PLAN-008"
+          ],
+          "status": "ready",
+          "trace": {
+            "preliminary_intents": [
+              "fact",
+              "enumeration",
+              "condition",
+              "identifier"
+            ],
+            "final_intents": [
+              "fact",
+              "identifier",
+              "enumeration",
+              "condition"
+            ],
+            "protected_terms": [
+              "PLAN-007",
+              "PLAN-008"
+            ],
+            "risk_signals": [],
+            "validation_status": "VALID",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "ready",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 14.553,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [
+              "document_field@2"
+            ],
+            "matched_spans": [
+              {
+                "source_id": "current",
+                "quote": "查询 PLAN-007 的上限",
+                "start": 0,
+                "end": 15,
+                "role": "relationship"
+              },
+              {
+                "source_id": "current",
+                "quote": "及 PLAN-008 的全部例外条款",
+                "start": 17,
+                "end": 35,
+                "role": "relationship"
+              }
+            ],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "VALID",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "full",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    },
+    {
+      "id": "ambiguity",
+      "query": "它的上限是多少？",
+      "plan": {
+        "schema_version": 5,
+        "plan_id": "166db95b-a90b-478d-af5b-b2745d43e2d2",
+        "revision": 1,
+        "status": "NEEDS_CLARIFICATION",
+        "planning_context": {
+          "request_id": "c5fea476-8292-43a4-8009-b412a204bee2",
+          "revision": 1,
+          "scope_ref": "request:c5fea476-8292-43a4-8009-b412a204bee2",
+          "version_policy_ref": "selection:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "capability_ids": [],
+          "strategies": [
+            "DOCUMENT_HYBRID",
+            "DOCUMENT_BM25",
+            "BOUNDED_ENUMERATION"
+          ],
+          "policies": [
+            "no_fact_substitution",
+            "preserve_requirements",
+            "no_acl_from_model",
+            "latest_from_postgresql"
+          ],
+          "budget": {
+            "remaining": {
+              "tasks": 8,
+              "retrieval_calls": 24,
+              "read_calls": 128,
+              "scan_pages": 32,
+              "rerank_candidates": 96,
+              "context_tokens": 1200,
+              "supplement_rounds": 2,
+              "planning_calls": 1
+            },
+            "remaining_seconds": 45.0
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "planning_trace": [
+          {
+            "stage": "planning_context",
+            "context": {
+              "request_id": "c5fea476-8292-43a4-8009-b412a204bee2",
+              "revision": 1,
+              "scope_ref": "request:c5fea476-8292-43a4-8009-b412a204bee2",
+              "version_policy_ref": "selection:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "capability_ids": [],
+              "strategies": [
+                "DOCUMENT_HYBRID",
+                "DOCUMENT_BM25",
+                "BOUNDED_ENUMERATION"
+              ],
+              "policies": [
+                "no_fact_substitution",
+                "preserve_requirements",
+                "no_acl_from_model",
+                "latest_from_postgresql"
+              ],
+              "budget": {
+                "remaining": {
+                  "tasks": 8,
+                  "retrieval_calls": 24,
+                  "read_calls": 128,
+                  "scan_pages": 32,
+                  "rerank_candidates": 96,
+                  "context_tokens": 1200,
+                  "supplement_rounds": 2,
+                  "planning_calls": 1
+                },
+                "remaining_seconds": 45.0
+              }
+            }
+          },
+          {
+            "stage": "evidence_requirements",
+            "count": 0
+          },
+          {
+            "stage": "rule_planning",
+            "templates": []
+          },
+          {
+            "stage": "plan_validation",
+            "valid": true,
+            "errors": []
+          }
+        ],
+        "original_query": "它的上限是多少？",
+        "resolved_query": "它的上限是多少？",
+        "intents": [
+          "fact"
+        ],
+        "query_kinds": [
+          "explanation"
+        ],
+        "entities": [],
+        "attributes": [],
+        "scope_terms": [],
+        "temporal": {
+          "mode": "latest",
+          "versions": [],
+          "dates": [],
+          "literal": ""
+        },
+        "conditions": {
+          "operator": "UNSPECIFIED",
+          "clauses": [],
+          "expression": ""
+        },
+        "completeness_required": false,
+        "route": "hybrid",
+        "structured_fields": [],
+        "subqueries": [
+          {
+            "query": "它的上限是多少？",
+            "entity": "",
+            "purpose": "original"
+          }
+        ],
+        "evidence_requirements": [],
+        "budget": {
+          "recall": 30,
+          "rerank": 32,
+          "units": 8,
+          "structural_units": 12,
+          "context_tokens": 1200,
+          "repair_rounds": 1
+        },
+        "parser": "rules_fallback",
+        "clarification": "请明确指的是哪个对象及需要查询的属性。",
+        "tasks": [],
+        "requirements": [],
+        "execution_limits": {
+          "max_planning_calls": 1,
+          "max_total_tasks": 8,
+          "max_parallel_tasks": 4,
+          "max_supplement_rounds": 2,
+          "max_retrieval_calls": 24,
+          "max_read_calls": 128,
+          "max_scan_pages": 32,
+          "max_rerank_candidates": 96,
+          "max_context_tokens": 1200,
+          "deadline_seconds": 45.0
+        },
+        "understanding": {
+          "resolved_query": "它的上限是多少？",
+          "intents": [
+            "fact"
+          ],
+          "entities": [],
+          "targets": [],
+          "constraints": [],
+          "global_constraint_ids": [],
+          "ambiguities": [
+            {
+              "kind": "entity",
+              "message": "请明确指的是哪个对象及需要查询的属性。",
+              "critical": true,
+              "target_ids": []
+            }
+          ],
+          "requires_clarification": true,
+          "clarification_question": "请明确指的是哪个对象及需要查询的属性。",
+          "unresolved_items": [],
+          "schema_version": 2,
+          "original_query": "它的上限是多少？",
+          "normalized_query": "它的上限是多少？",
+          "protected_terms": [],
+          "status": "clarification_required",
+          "trace": {
+            "preliminary_intents": [
+              "fact"
+            ],
+            "final_intents": [
+              "fact"
+            ],
+            "protected_terms": [],
+            "risk_signals": [
+              "reference"
+            ],
+            "validation_status": "AMBIGUOUS",
+            "validation_errors": [],
+            "repairs": [],
+            "execution_status": "clarification_required",
+            "llm_called": false,
+            "llm_calls": 0,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "latency_ms": 2.562,
+            "usage": null,
+            "verification": "schema_and_text_grounding_only",
+            "schema_version": 2,
+            "prompt_version": "understanding-2",
+            "rule_version": "understanding-rules-3",
+            "model_id": null,
+            "parse_mode": "rules_primary",
+            "template_ids": [],
+            "matched_spans": [],
+            "residual_spans": [],
+            "strategy": "rules_first",
+            "rules_attempted": true,
+            "rule_status": "AMBIGUOUS",
+            "rule_errors": [],
+            "llm_trigger_reason": null
+          },
+          "parse_completeness": "none",
+          "failure_message": null
+        },
+        "failure_message": ""
+      },
+      "validation_passed": true,
+      "requirements_preserved": true,
+      "routing_matches": true,
+      "model_calls": 0
+    }
+  ]
+}

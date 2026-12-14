@@ -1,0 +1,71 @@
+{
+  "release_enabled": false,
+  "quality_evaluation_completed": false,
+  "independent_review_completed": false,
+  "model_comparison_completed": false,
+  "synthetic_boundary_questions": 192,
+  "formats": [
+    "md",
+    "txt",
+    "docx",
+    "csv",
+    "json",
+    "pdf",
+    "pptx",
+    "xlsx"
+  ],
+  "failures": [
+    "Independent human review of the source labels and selected evidence is pending",
+    "A locked validation set built from representative customer documents is pending",
+    "Pipeline 6 answerability changes have not been measured with the real retrieval models",
+    "A paired independently reviewed model comparison for pipeline 6 is pending",
+    "Generated-answer faithfulness, contradiction rate, completeness, and real no-answer behavior are not formally scored",
+    "Standard Recall@3/5, MRR, and nDCG@5 still require complete graded relevance labels"
+  ],
+  "smoke_test": {
+    "real_services": true,
+    "scope": "CSV parsing, isolated SQL/OpenSearch indexing, three recall routes, reranking and budget serialization",
+    "final_tokens": 146,
+    "selected_units": 1,
+    "budget": 600,
+    "quality_evaluation": false,
+    "test_data_cleaned": true
+  },
+  "operational_evaluation_completed": true,
+  "operational_reports": {
+    "demo": "evaluations/v3/local_demo_observations.json",
+    "boundary": "evaluations/v3/local_boundary_observations.json",
+    "models": "evaluations/v3/local_model_comparison.json",
+    "context4": "evaluations/v3/local_context_observations.json",
+    "source_backed": "evaluations/v3/business/comparison.json",
+    "context5": "evaluations/v3/local_context5_observations.json",
+    "source_backed_pipeline5": "evaluations/v3/business/comparison-v5.json"
+  },
+  "operational_runs": {
+    "demo": 120,
+    "boundary": 192,
+    "multilingual_boundary": 192,
+    "context4_boundary": 192,
+    "source_backed_before": 29,
+    "source_backed_deployed": 29,
+    "context5_boundary": 192,
+    "source_backed_pipeline5": 29
+  },
+  "operational_model_comparison_completed": true,
+  "current_pipeline_schema": 6,
+  "latest_measured_pipeline_schema": 5,
+  "candidate_pipeline_validation": {
+    "pipeline_schema": 6,
+    "relevant_tests_passed": 63,
+    "full_backend_tests_passed": 360,
+    "full_backend_tests_skipped": 4,
+    "ruff_passed": true,
+    "powershell_syntax_passed": null,
+    "frontend_typecheck_passed": null,
+    "frontend_build_passed": null,
+    "docker_deployed": false,
+    "real_model_evaluated": false
+  },
+  "source_backed_questions": 29,
+  "real_customer_documents": false
+}

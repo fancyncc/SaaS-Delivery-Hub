@@ -1,0 +1,74 @@
+# Version control and local tooling
+.git
+.gitignore
+.gitattributes
+.github
+.idea
+.vscode
+.cursor
+.agents
+.codex
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*.json
+secrets*.json
+
+# Internal documentation and development-only content
+docs
+backend/tests
+backups
+scripts/*
+!scripts/download_rag_models.py
+docs/images/reference
+README.md
+
+# Python generated content
+.venv
+venv
+env
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+build
+dist
+*.egg-info
+
+# Runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.log
+data
+uploads
+logs
+
+# The API image does not use the frontend source tree
+frontend
+
+# Temporary and operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.swp
+*.swo
+tmp
+temp
+
+.data

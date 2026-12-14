@@ -1,0 +1,959 @@
+{
+  "cases_sha256": "510f26fa017060556d49d878bb8462f0bee2aeb5b0787d31d83231a934ce731c",
+  "approved": false,
+  "validation_previously_exposed": true,
+  "cases": [
+    {
+      "id": "op-001-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-001-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-002-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-002-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-003-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-003-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-004-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-004-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-005-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-005-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-006-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-006-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-007-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-007-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-008-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-008-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-009-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-009-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-010-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-010-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-011-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-011-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-012-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-012-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-013-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-013-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-014-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-014-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-015-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-015-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-016-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-016-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-017-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-017-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-018-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-018-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-019-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-019-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-020-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-020-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-021-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-021-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-022-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-022-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-023-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-023-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-024-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-024-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-025-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-025-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-026-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-026-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-027-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-027-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-028-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-028-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-029-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-029-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-030-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-030-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-031-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-031-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-032-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-032-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-033-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-033-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-034-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-034-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-035-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-035-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-036-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-036-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-037-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-037-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-038-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-038-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-039-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-039-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-040-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-040-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-041-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-041-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-042-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-042-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-043-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-043-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-044-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-044-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-045-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-045-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-046-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-046-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-047-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-047-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-048-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-048-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-001-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-001-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-002-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-002-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-003-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-003-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-004-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-004-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-005-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-005-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-006-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-006-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-007-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-007-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-008-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-008-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-009-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-009-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-010-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-010-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-011-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-011-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-012-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-012-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-013-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-013-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-014-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-014-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-015-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-015-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-016-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-016-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-017-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-017-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-018-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-018-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-019-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-019-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-020-zh",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    },
+    {
+      "id": "op-na-020-en",
+      "approved": false,
+      "reviewer_kind": null,
+      "reviewer_id": null,
+      "notes": ""
+    }
+  ]
+}

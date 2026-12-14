@@ -1,0 +1,14 @@
+{
+  "kind": "fixed_api_fixture_ui",
+  "checks": [
+    "stages_and_replay",
+    "candidate_filter_and_loss_reason",
+    "lookup_and_comparison",
+    "authorized_export_action",
+    "history_and_rerun",
+    "desktop_and_mobile_layout"
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "passed": true
+}

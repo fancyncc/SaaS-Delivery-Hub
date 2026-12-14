@@ -1,0 +1,184 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    needs: frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m ruff check .
+      - run: python -m mypy backend
+      - run: python -m pytest -q -W error::sqlalchemy.exc.SAWarning --junitxml=backend/tests/artifacts/backend.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-results
+          path: backend/tests/artifacts/backend.xml
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm typecheck
+        working-directory: frontend
+      - run: pnpm build
+        working-directory: frontend
+      - run: pnpm audit --audit-level moderate
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+  browser:
+    needs: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      # These tests share backend/tests/test.db and must run sequentially.
+      - run: python scripts/evaluate_project.py suite --suite browser --output backend/tests/artifacts/browser
+        env:
+          RUN_BROWSER_TESTS: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: backend/tests/artifacts
+          if-no-files-found: ignore
+
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest backend/tests/test_evaluation_pipeline.py backend/tests/test_retrieval_evaluation.py backend/tests/test_cmrc_evaluation.py backend/tests/test_benchmark_tokenizer.py -q --junitxml=backend/tests/artifacts/evaluation.xml
+      # These suites run in one process at a time because they share backend/tests/test.db.
+      - run: python scripts/evaluate_project.py suite --suite agent --output backend/tests/artifacts/agent
+      - run: python scripts/evaluate_project.py suite --suite memory --output backend/tests/artifacts/memory
+      - run: python scripts/evaluate_project.py suite --suite distributed_trace --output backend/tests/artifacts/trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-results
+          path: backend/tests/artifacts
+
+  ragas-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev,ragas]'
+      - run: python -m pytest backend/tests/test_ragas_evaluation.py backend/tests/test_ragas_sdk_contract.py -q
+
+  deploy-script:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./scripts/verify_deploy_failure_recovery.ps1
+      - shell: pwsh
+        run: ./scripts/verify_model_comparison_recovery.ps1
+      - shell: pwsh
+        run: |
+          $parseErrors = $null
+          $parseTokens = $null
+          foreach ($script in @('scripts/deploy_local.ps1','scripts/record_local_retrieval_evaluation.ps1','scripts/record_local_retrieval_business.ps1','scripts/compare_local_retrieval_models.ps1')) {
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $script), [ref]$parseTokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors) { throw ($parseErrors -join "`n") }
+          }
+
+  security-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: security_remediation_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python backend/tests/check_security_postgres.py
+        env:
+          SECURITY_TEST_POSTGRES_URL: postgresql://postgres@127.0.0.1:5432/security_remediation_test
+
+  runtime-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade 'pip>=26.2.1' 'setuptools>=83'
+      - run: python -m pip install . 'pip-audit>=2.10,<3'
+      # orjson is a required transitive dependency (pymilvus, langgraph-sdk,
+      # langgraph-checkpoint-postgres, langsmith) and every published version is
+      # affected by these advisories with no fix available; ignore them explicitly.
+      - run: python -m pip_audit --format json --output runtime-audit.json --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-dependency-audit
+          path: runtime-audit.json
+
+  evaluation-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade 'pip>=26.2.1' 'setuptools>=83'
+      - run: python -m pip install '.[dev,benchmark]'
+      # orjson is a required transitive dependency (pymilvus, langgraph-sdk,
+      # langgraph-checkpoint-postgres, langsmith) and every published version is
+      # affected by these advisories with no fix available; ignore them explicitly.
+      - run: python -m pip_audit --format json --output evaluation-audit.json --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-dependency-audit
+          path: evaluation-audit.json

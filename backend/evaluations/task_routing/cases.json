@@ -1,0 +1,23 @@
+[
+  {"id":"current-owner","question":"当前项目负责人是谁？","tasks":[{"path":"STRUCTURED_READ","attributes":["owner"]}]},
+  {"id":"current-status-owner","question":"当前项目状态和负责人是谁？","tasks":[{"path":"STRUCTURED_READ","attributes":["owner","status"]}]},
+  {"id":"role-duty","question":"负责人有哪些职责？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["fact"]}]},
+  {"id":"eligibility-not-identity","question":"我能申请退款吗？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["fact"],"operation":"rules"}]},
+  {"id":"unsupported-imported-count","question":"当前项目已导入多少成员？","tasks":[{"path":null,"status":"CAPABILITY_UNAVAILABLE","attributes":["imported_member_count"]}]},
+  {"id":"unsupported-actual-date","question":"当前项目的实际上线时间是什么？","tasks":[{"path":null,"status":"CAPABILITY_UNAVAILABLE","attributes":["actual_go_live_date"]}]},
+  {"id":"task-uuid-not-date","question":"任务 12345678-1234-1234-1234-123456789abc 的状态是什么？","tasks":[{"path":"STRUCTURED_READ","attributes":["tasks"],"entity":"12345678-1234-1234-1234-123456789abc"}]},
+  {"id":"count-with-details","question":"当前项目有多少逾期任务，请列出详情","tasks":[{"path":"STRUCTURED_READ","attributes":["tasks"],"operation":"count"}]},
+  {"id":"mixed-three-tasks","question":"当前项目负责人是谁，逾期任务有多少，按制度应该怎么处理？","tasks":[{"path":"STRUCTURED_READ","attributes":["owner"]},{"path":"STRUCTURED_READ","attributes":["tasks"],"operation":"count"},{"path":"DOCUMENT_HYBRID","attributes":["fact"],"operation":"rules"}]},
+  {"id":"document-value","question":"PLAN-007 的上限是多少？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["limit"],"entity":"PLAN-007"}]},
+  {"id":"independent-comparison","question":"比较 PLAN-007 和 PLAN-008 的上限","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["limit"],"entity":"PLAN-007"},{"path":"DOCUMENT_HYBRID","attributes":["limit"],"entity":"PLAN-008"}]},
+  {"id":"api-product-version","question":"API V2 如何认证？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["fact"],"time":"product_version"}]},
+  {"id":"unavailable-business-history","question":"V2项目负责人是谁？","tasks":[{"path":null,"status":"CAPABILITY_UNAVAILABLE","attributes":["owner"],"time":"source_version"}]},
+  {"id":"identity","question":"我是谁？","tasks":[{"path":"STRUCTURED_READ","attributes":["identity"]}]},
+  {"id":"enumeration-rules","question":"列出全部退款条件","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["condition"],"operation":"rules"}]},
+  {"id":"current-document-fact","question":"当前Token有效期是多少？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["fact"]}]},
+  {"id":"document-cause","question":"为什么 PLAN-007 需要审批？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["fact"],"operation":"explain","entity":"PLAN-007"}]},
+  {"id":"project-list","question":"有哪些项目？","tasks":[{"path":"STRUCTURED_READ","attributes":["project_count"],"operation":"list"}]},
+  {"id":"tasks-in-project","question":"XL-107 有多少任务？","tasks":[{"path":"STRUCTURED_READ","attributes":["tasks"],"operation":"count","entity":"XL-107"}]},
+  {"id":"unsupported-event-range","question":"本周完成了多少任务？","tasks":[{"path":null,"status":"CAPABILITY_UNAVAILABLE","attributes":["tasks"],"operation":"count","time":"event_range"}]},
+  {"id":"source-version","question":"PLAN-007 V2 上限是多少？","tasks":[{"path":"DOCUMENT_HYBRID","attributes":["limit"],"entity":"PLAN-007","time":"source_version"}]}
+]

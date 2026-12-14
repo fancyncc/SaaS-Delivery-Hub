@@ -1,0 +1,374 @@
+[
+  {
+    "id": "simple-field",
+    "question": "PLAN-007 的上限是多少？",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "separate-bindings",
+    "question": "查询 PLAN-007 的额度上限，以及 PLAN-008 的全部例外条款。",
+    "intents": [
+      "fact",
+      "condition",
+      "enumeration"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-008",
+        "exception",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "negative-comparison",
+    "question": "不需要比较 PLAN-007 和 PLAN-008，只查 PLAN-007 的上限。",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "comparison-dimensions",
+    "question": "比较 PLAN-007 和 PLAN-008 的上限与条件",
+    "intents": [
+      "fact",
+      "comparison",
+      "condition"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-007",
+        "condition",
+        false
+      ],
+      [
+        "PLAN-008",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-008",
+        "condition",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "enumerate-one-target",
+    "question": "PLAN-007 的全部例外条款有哪些？",
+    "intents": [
+      "fact",
+      "condition",
+      "enumeration"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "exception",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "cause",
+    "question": "为什么 PLAN-007 需要审批？",
+    "intents": [
+      "fact",
+      "reason"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "causal_evidence",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "historical-version",
+    "question": "PLAN-007 V2 的上限是多少？",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "unique-reference",
+    "question": "它的上限是多少？",
+    "messages": [
+      {
+        "request_id": "prior",
+        "question": "PLAN-007 有哪些字段？"
+      }
+    ],
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "ambiguous-reference",
+    "question": "它的上限是多少？",
+    "messages": [
+      {
+        "request_id": "prior",
+        "question": "比较 PLAN-007 和 PLAN-008"
+      }
+    ],
+    "intents": [
+      "fact"
+    ],
+    "targets": [],
+    "clarification_required": true
+  },
+  {
+    "id": "complex-conditional",
+    "question": "如果 PLAN-007 未使用且在职或获得审批，能否申请退款？",
+    "intents": [
+      "fact",
+      "condition"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "fact",
+        false
+      ]
+    ],
+    "allowed_partial_targets": [
+      [
+        "PLAN-007",
+        "fact",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "unregistered-live-field",
+    "question": "当前项目字段 `support_level` 的当前值是多少？",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "*",
+        "support_level",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "current-owner",
+    "question": "当前项目负责人是谁？",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "*",
+        "owner",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "preserve-value-unit",
+    "question": "PLAN-007 的上限是否超过 30 分钟？",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ],
+    "allowed_partial_targets": [
+      [
+        "PLAN-007",
+        "fact",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "correction-scope",
+    "question": "不再沿用历史版本条件，只查询 PLAN-008 当前的上限。",
+    "messages": [
+      {
+        "request_id": "prior",
+        "question": "PLAN-007 V2 的上限是多少？"
+      }
+    ],
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-008",
+        "limit",
+        false
+      ]
+    ],
+    "allowed_partial_targets": [
+      [
+        "PLAN-008",
+        "fact",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "pdf-shared-subjects",
+    "question": "比较 PLAN-007 和 PLAN-008 当前的额度上限，以及全部适用条件。",
+    "intents": [
+      "fact",
+      "comparison",
+      "condition",
+      "enumeration"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-008",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-007",
+        "condition",
+        true
+      ],
+      [
+        "PLAN-008",
+        "condition",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "ordinary-list",
+    "question": "PLAN-007 有哪些适用条件？",
+    "intents": [
+      "fact",
+      "condition",
+      "enumeration"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "condition",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "new-entity-old-attribute",
+    "question": "那 PLAN-008 呢？",
+    "messages": [
+      {
+        "request_id": "prior",
+        "question": "PLAN-007 的额度上限是多少？"
+      }
+    ],
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-008",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "explicit-reference-both-objects",
+    "question": "前者的上限是多少？",
+    "messages": [
+      {
+        "request_id": "prior",
+        "question": "比较 PLAN-007 和 PLAN-008 的上限"
+      }
+    ],
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "unmatched-subproblem",
+    "question": "查询 PLAN-007 的上限，以及 PLAN-008 发生服务中断后的特殊赔偿口径。",
+    "intents": [
+      "fact"
+    ],
+    "targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ],
+      [
+        "PLAN-008",
+        "特殊赔偿口径",
+        false
+      ]
+    ],
+    "allowed_partial_targets": [
+      [
+        "PLAN-007",
+        "limit",
+        false
+      ]
+    ]
+  }
+]

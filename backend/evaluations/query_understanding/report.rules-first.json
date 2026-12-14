@@ -1,0 +1,2771 @@
+{
+  "mode": "real_model",
+  "fixture_count": 19,
+  "pipeline_schema": 14,
+  "before": {
+    "intent_exact_match": 0.8947368421052632,
+    "intent_micro_f1": 0.9696969696969697,
+    "entity_exact_match": 0.7894736842105263,
+    "entity_attribute_binding_exact": 0.42105263157894735,
+    "literal_constraint_retention": 1.0,
+    "complete_query_needs_exact": 0.42105263157894735,
+    "continued_count": 18,
+    "wrong_release_count": 10,
+    "wrong_release_rate": 0.5555555555555556,
+    "model_wrong_release_rate": null,
+    "fallback_wrong_release_rate": null,
+    "clarification_precision": 0.0,
+    "clarification_recall": 0.0,
+    "fallback_coverage": null,
+    "fallback_exact_match": null,
+    "fallback_count": 0,
+    "understanding_mean_ms": 5.864,
+    "understanding_p95_ms": 44.186,
+    "understanding_p50_ms": 3.6,
+    "llm_calls": 0,
+    "rules_primary_count": 0,
+    "llm_fallback_count": 0,
+    "llm_fallback_attempts": 0,
+    "measured_token_usage": null,
+    "llm_success_p95_ms": null
+  },
+  "after": {
+    "intent_exact_match": 0.9473684210526315,
+    "intent_micro_f1": 0.9841269841269841,
+    "entity_exact_match": 0.8947368421052632,
+    "entity_attribute_binding_exact": 0.7894736842105263,
+    "literal_constraint_retention": 1.0,
+    "complete_query_needs_exact": 0.7368421052631579,
+    "continued_count": 17,
+    "wrong_release_count": 0,
+    "wrong_release_rate": 0.0,
+    "model_wrong_release_rate": null,
+    "fallback_wrong_release_rate": 0.0,
+    "clarification_precision": 1.0,
+    "clarification_recall": 1.0,
+    "fallback_coverage": 0.8,
+    "fallback_exact_match": 0.0,
+    "fallback_count": 5,
+    "understanding_mean_ms": 2754.6177894736843,
+    "understanding_p95_ms": 10139.19,
+    "understanding_p50_ms": 10.946,
+    "llm_calls": 5,
+    "rules_primary_count": 14,
+    "llm_fallback_count": 0,
+    "llm_fallback_attempts": 5,
+    "measured_token_usage": null,
+    "llm_success_p95_ms": null
+  },
+  "experiments": {
+    "A_rules": {
+      "measured": false,
+      "metrics": null
+    },
+    "B_llm_only": {
+      "measured": false,
+      "metrics": null
+    },
+    "C_with_hints": {
+      "measured": false,
+      "metrics": null
+    },
+    "D_rules_first": {
+      "measured": true,
+      "metrics": {
+        "intent_exact_match": 0.9473684210526315,
+        "intent_micro_f1": 0.9841269841269841,
+        "entity_exact_match": 0.8947368421052632,
+        "entity_attribute_binding_exact": 0.7894736842105263,
+        "literal_constraint_retention": 1.0,
+        "complete_query_needs_exact": 0.7368421052631579,
+        "continued_count": 17,
+        "wrong_release_count": 0,
+        "wrong_release_rate": 0.0,
+        "model_wrong_release_rate": null,
+        "fallback_wrong_release_rate": 0.0,
+        "clarification_precision": 1.0,
+        "clarification_recall": 1.0,
+        "fallback_coverage": 0.8,
+        "fallback_exact_match": 0.0,
+        "fallback_count": 5,
+        "understanding_mean_ms": 2754.6177894736843,
+        "understanding_p95_ms": 10139.19,
+        "understanding_p50_ms": 10.946,
+        "llm_calls": 5,
+        "rules_primary_count": 14,
+        "llm_fallback_count": 0,
+        "llm_fallback_attempts": 5,
+        "measured_token_usage": null,
+        "llm_success_p95_ms": null
+      }
+    }
+  },
+  "fault": "none",
+  "fallback_enabled": true,
+  "model_calls_are_injected": false,
+  "cold_start_included": true,
+  "unmeasured": [
+    "independently_human_reviewed_business_accuracy",
+    "real_retrieval_evidence_coverage",
+    "answer_correctness",
+    "production_end_to_end_latency"
+  ],
+  "limitations": "Developer-authored regression labels await independent human review. Offline measures rules arms A/D; B/C are null. D uses the production rules-first strategy; B/C explicitly use model-first evaluation. Fault injection tests recovery, not model accuracy or cost. Frozen legacy baseline has no conversation-resolution input. Rates use actual continued requests; failed is not clarification. Zero observed errors is not a population guarantee.",
+  "cases": [
+    {
+      "id": "simple-field",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 44.186,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 1871.917,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 1871.917,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "separate-bindings",
+      "expected_intents": [
+        "condition",
+        "enumeration",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-008",
+          "exception",
+          true
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "exception",
+            true
+          ],
+          [
+            "PLAN-007",
+            "limit",
+            true
+          ],
+          [
+            "PLAN-008",
+            "exception",
+            true
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            true
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 5.104,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "exception",
+            true
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 32.257,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "condition",
+            "enumeration",
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ],
+            [
+              "PLAN-008",
+              "exception",
+              true
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 32.257,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "negative-comparison",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "comparison",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": false,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 2.163,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "failed",
+        "intents": [
+          "fact"
+        ],
+        "targets": [],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": false,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10045.965,
+        "llm_calls": 1,
+        "fallback_used": true,
+        "fallback_reason": "timeout",
+        "usage": null,
+        "parse_completeness": "none",
+        "unresolved_items": [
+          {
+            "kind": "system_failure",
+            "text": "不需要比较 PLAN-007 和 PLAN-008，只查 PLAN-007 的上限。",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": []
+          }
+        ],
+        "template_ids": [],
+        "parse_mode": "rules_fallback",
+        "strategy": "rules_first",
+        "llm_trigger_reason": "rules_invalid_or_unmatched",
+        "rule_version": "understanding-rules-3",
+        "validation_errors": [
+          "TimeoutError",
+          "no_query_targets",
+          "unresolved_constraint_reference",
+          "explicit_constraint_unbound:H1",
+          "explicit_constraint_unbound:H2"
+        ]
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "failed",
+          "intents": [
+            "fact"
+          ],
+          "targets": [],
+          "bindings_exact": false,
+          "entities_exact": false,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": false,
+          "continued": false,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10045.965,
+          "llm_calls": 1,
+          "fallback_used": true,
+          "fallback_reason": "timeout",
+          "usage": null,
+          "parse_completeness": "none",
+          "unresolved_items": [
+            {
+              "kind": "system_failure",
+              "text": "不需要比较 PLAN-007 和 PLAN-008，只查 PLAN-007 的上限。",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": []
+            }
+          ],
+          "template_ids": [],
+          "parse_mode": "rules_fallback",
+          "strategy": "rules_first",
+          "llm_trigger_reason": "rules_invalid_or_unmatched",
+          "rule_version": "understanding-rules-3",
+          "validation_errors": [
+            "TimeoutError",
+            "no_query_targets",
+            "unresolved_constraint_reference",
+            "explicit_constraint_unbound:H1",
+            "explicit_constraint_unbound:H2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "comparison-dimensions",
+      "expected_intents": [
+        "comparison",
+        "condition",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-007",
+          "condition",
+          false
+        ],
+        [
+          "PLAN-008",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-008",
+          "condition",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "comparison",
+          "condition",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            false
+          ],
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "condition",
+            false
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 4.153,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "comparison",
+          "condition",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            false
+          ],
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "condition",
+            false
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 9.502,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "shared_comparison@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "comparison",
+            "condition",
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "condition",
+              false
+            ],
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ],
+            [
+              "PLAN-008",
+              "condition",
+              false
+            ],
+            [
+              "PLAN-008",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 9.502,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "shared_comparison@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "enumerate-one-target",
+      "expected_intents": [
+        "condition",
+        "enumeration",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "exception",
+          true
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "exception",
+            true
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 4.711,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "exception",
+            true
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 8.5,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "condition",
+            "enumeration",
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "exception",
+              true
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 8.5,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "cause",
+      "expected_intents": [
+        "fact",
+        "reason"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "causal_evidence",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact",
+          "reason"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "causal_evidence",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 3.6,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact",
+          "reason"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "causal_evidence",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10.946,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_reason@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact",
+            "reason"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "causal_evidence",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10.946,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_reason@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "historical-version",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 4.069,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 16.1,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 16.1,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "unique-reference",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 6.898,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 9.528,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 9.528,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "ambiguous-reference",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [],
+      "expected_clarification": true,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 0.617,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "clarification_required",
+        "intents": [
+          "fact"
+        ],
+        "targets": [],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": false,
+        "clarified": true,
+        "wrong_release": false,
+        "latency_ms": 7.177,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "none",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "clarification_required",
+          "intents": [
+            "fact"
+          ],
+          "targets": [],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": false,
+          "clarified": true,
+          "wrong_release": false,
+          "latency_ms": 7.177,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "none",
+          "unresolved_items": [],
+          "template_ids": [],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "complex-conditional",
+      "expected_intents": [
+        "condition",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "fact",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "condition",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "fact",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 3.564,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "degraded",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "fact",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": false,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10057.007,
+        "llm_calls": 1,
+        "fallback_used": true,
+        "fallback_reason": "timeout",
+        "usage": null,
+        "parse_completeness": "partial",
+        "unresolved_items": [
+          {
+            "kind": "unparsed_text",
+            "text": "如果 PLAN-007 未使用且在职或获得审批",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": [
+              "H1"
+            ]
+          },
+          {
+            "kind": "unparsed_text",
+            "text": "能否申请退款？",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": []
+          }
+        ],
+        "template_ids": [],
+        "parse_mode": "rules_fallback",
+        "strategy": "rules_first",
+        "llm_trigger_reason": "rules_incomplete",
+        "rule_version": "understanding-rules-3",
+        "validation_errors": [
+          "TimeoutError"
+        ]
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "degraded",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "fact",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": false,
+          "protected_retained": true,
+          "needs_exact": false,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10057.007,
+          "llm_calls": 1,
+          "fallback_used": true,
+          "fallback_reason": "timeout",
+          "usage": null,
+          "parse_completeness": "partial",
+          "unresolved_items": [
+            {
+              "kind": "unparsed_text",
+              "text": "如果 PLAN-007 未使用且在职或获得审批",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": [
+                "H1"
+              ]
+            },
+            {
+              "kind": "unparsed_text",
+              "text": "能否申请退款？",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": []
+            }
+          ],
+          "template_ids": [],
+          "parse_mode": "rules_fallback",
+          "strategy": "rules_first",
+          "llm_trigger_reason": "rules_incomplete",
+          "rule_version": "understanding-rules-3",
+          "validation_errors": [
+            "TimeoutError"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unregistered-live-field",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "*",
+          "support_level",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "support_level",
+            "support_level",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 4.313,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "support_level",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 5.589,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "record_projection@3"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "*",
+              "support_level",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 5.589,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "record_projection@3"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "current-owner",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "*",
+          "owner",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "owner",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 2.483,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "owner",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 2.812,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "record_projection@3"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "*",
+              "owner",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 2.812,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "record_projection@3"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "preserve-value-unit",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 3.537,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "degraded",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "fact",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10039.425,
+        "llm_calls": 1,
+        "fallback_used": true,
+        "fallback_reason": "timeout",
+        "usage": null,
+        "parse_completeness": "partial",
+        "unresolved_items": [
+          {
+            "kind": "unparsed_text",
+            "text": "PLAN-007 的上限是否超过 30 分钟？",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": [
+              "H1"
+            ]
+          }
+        ],
+        "template_ids": [],
+        "parse_mode": "rules_fallback",
+        "strategy": "rules_first",
+        "llm_trigger_reason": "rules_incomplete",
+        "rule_version": "understanding-rules-3",
+        "validation_errors": [
+          "TimeoutError"
+        ]
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "degraded",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "fact",
+              false
+            ]
+          ],
+          "bindings_exact": false,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": false,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10039.425,
+          "llm_calls": 1,
+          "fallback_used": true,
+          "fallback_reason": "timeout",
+          "usage": null,
+          "parse_completeness": "partial",
+          "unresolved_items": [
+            {
+              "kind": "unparsed_text",
+              "text": "PLAN-007 的上限是否超过 30 分钟？",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": [
+                "H1"
+              ]
+            }
+          ],
+          "template_ids": [],
+          "parse_mode": "rules_fallback",
+          "strategy": "rules_first",
+          "llm_trigger_reason": "rules_incomplete",
+          "rule_version": "understanding-rules-3",
+          "validation_errors": [
+            "TimeoutError"
+          ]
+        }
+      }
+    },
+    {
+      "id": "correction-scope",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-008",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "clarification_required",
+        "intents": [
+          "condition",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-008",
+            "condition",
+            false
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "version",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": false,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": false,
+        "clarified": true,
+        "wrong_release": false,
+        "latency_ms": 2.602,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "degraded",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-008",
+            "fact",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10046.306,
+        "llm_calls": 1,
+        "fallback_used": true,
+        "fallback_reason": "timeout",
+        "usage": null,
+        "parse_completeness": "partial",
+        "unresolved_items": [
+          {
+            "kind": "unparsed_text",
+            "text": "不再沿用历史版本条件",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": [
+              "H1"
+            ]
+          },
+          {
+            "kind": "unparsed_text",
+            "text": "只查询 PLAN-008 当前的上限",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": [
+              "H2"
+            ]
+          }
+        ],
+        "template_ids": [],
+        "parse_mode": "rules_fallback",
+        "strategy": "rules_first",
+        "llm_trigger_reason": "rules_incomplete",
+        "rule_version": "understanding-rules-3",
+        "validation_errors": [
+          "TimeoutError"
+        ]
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "degraded",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-008",
+              "fact",
+              false
+            ]
+          ],
+          "bindings_exact": false,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": false,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10046.306,
+          "llm_calls": 1,
+          "fallback_used": true,
+          "fallback_reason": "timeout",
+          "usage": null,
+          "parse_completeness": "partial",
+          "unresolved_items": [
+            {
+              "kind": "unparsed_text",
+              "text": "不再沿用历史版本条件",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": [
+                "H1"
+              ]
+            },
+            {
+              "kind": "unparsed_text",
+              "text": "只查询 PLAN-008 当前的上限",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": [
+                "H2"
+              ]
+            }
+          ],
+          "template_ids": [],
+          "parse_mode": "rules_fallback",
+          "strategy": "rules_first",
+          "llm_trigger_reason": "rules_incomplete",
+          "rule_version": "understanding-rules-3",
+          "validation_errors": [
+            "TimeoutError"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pdf-shared-subjects",
+      "expected_intents": [
+        "comparison",
+        "condition",
+        "enumeration",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-008",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-007",
+          "condition",
+          true
+        ],
+        [
+          "PLAN-008",
+          "condition",
+          true
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "comparison",
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            true
+          ],
+          [
+            "PLAN-007",
+            "limit",
+            true
+          ],
+          [
+            "PLAN-008",
+            "condition",
+            true
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            true
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 6.524,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "comparison",
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            true
+          ],
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "condition",
+            true
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 14.876,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "shared_comparison@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "comparison",
+            "condition",
+            "enumeration",
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "condition",
+              true
+            ],
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ],
+            [
+              "PLAN-008",
+              "condition",
+              true
+            ],
+            [
+              "PLAN-008",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 14.876,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "shared_comparison@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "ordinary-list",
+      "expected_intents": [
+        "condition",
+        "enumeration",
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "condition",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            true
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 2.53,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "condition",
+          "enumeration",
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "condition",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 7.63,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "condition",
+            "enumeration",
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "condition",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 7.63,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "new-entity-old-attribute",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-008",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-008",
+            "fact",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 3.208,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 9.225,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "context_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-008",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 9.225,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "context_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "explicit-reference-both-objects",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "*",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 2.745,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": true,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": true,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 3.786,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "full",
+        "unresolved_items": [],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_primary",
+        "strategy": "rules_first",
+        "llm_trigger_reason": null,
+        "rule_version": "understanding-rules-3",
+        "validation_errors": []
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "ready",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": true,
+          "entities_exact": true,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": true,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 3.786,
+          "llm_calls": 0,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "usage": null,
+          "parse_completeness": "full",
+          "unresolved_items": [],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_primary",
+          "strategy": "rules_first",
+          "llm_trigger_reason": null,
+          "rule_version": "understanding-rules-3",
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "id": "unmatched-subproblem",
+      "expected_intents": [
+        "fact"
+      ],
+      "expected_targets": [
+        [
+          "PLAN-007",
+          "limit",
+          false
+        ],
+        [
+          "PLAN-008",
+          "特殊赔偿口径",
+          false
+        ]
+      ],
+      "expected_clarification": false,
+      "before": {
+        "status": "legacy_ready",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ],
+          [
+            "PLAN-008",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": true,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": true,
+        "latency_ms": 4.409,
+        "llm_calls": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "usage": null,
+        "parse_completeness": "legacy_unverified",
+        "unresolved_items": [],
+        "template_ids": [],
+        "parse_mode": "legacy_rules",
+        "strategy": "legacy_rules",
+        "llm_trigger_reason": null,
+        "rule_version": null,
+        "validation_errors": []
+      },
+      "after": {
+        "status": "degraded",
+        "intents": [
+          "fact"
+        ],
+        "targets": [
+          [
+            "PLAN-007",
+            "limit",
+            false
+          ]
+        ],
+        "bindings_exact": false,
+        "entities_exact": false,
+        "intents_exact": true,
+        "protected_retained": true,
+        "needs_exact": false,
+        "continued": true,
+        "clarified": false,
+        "wrong_release": false,
+        "latency_ms": 10139.19,
+        "llm_calls": 1,
+        "fallback_used": true,
+        "fallback_reason": "timeout",
+        "usage": null,
+        "parse_completeness": "partial",
+        "unresolved_items": [
+          {
+            "kind": "unparsed_text",
+            "text": "及 PLAN-008 发生服务中断后的特殊赔偿口径",
+            "source_id": "current",
+            "target_ids": [],
+            "constraint_ids": []
+          }
+        ],
+        "template_ids": [
+          "document_field@2"
+        ],
+        "parse_mode": "rules_fallback",
+        "strategy": "rules_first",
+        "llm_trigger_reason": "rules_incomplete",
+        "rule_version": "understanding-rules-3",
+        "validation_errors": [
+          "TimeoutError"
+        ]
+      },
+      "arms": {
+        "D_rules_first": {
+          "status": "degraded",
+          "intents": [
+            "fact"
+          ],
+          "targets": [
+            [
+              "PLAN-007",
+              "limit",
+              false
+            ]
+          ],
+          "bindings_exact": false,
+          "entities_exact": false,
+          "intents_exact": true,
+          "protected_retained": true,
+          "needs_exact": false,
+          "continued": true,
+          "clarified": false,
+          "wrong_release": false,
+          "latency_ms": 10139.19,
+          "llm_calls": 1,
+          "fallback_used": true,
+          "fallback_reason": "timeout",
+          "usage": null,
+          "parse_completeness": "partial",
+          "unresolved_items": [
+            {
+              "kind": "unparsed_text",
+              "text": "及 PLAN-008 发生服务中断后的特殊赔偿口径",
+              "source_id": "current",
+              "target_ids": [],
+              "constraint_ids": []
+            }
+          ],
+          "template_ids": [
+            "document_field@2"
+          ],
+          "parse_mode": "rules_fallback",
+          "strategy": "rules_first",
+          "llm_trigger_reason": "rules_incomplete",
+          "rule_version": "understanding-rules-3",
+          "validation_errors": [
+            "TimeoutError"
+          ]
+        }
+      }
+    }
+  ],
+  "implementation_source_sha256": {
+    "backend/query_understanding.py": "2e5d89a60ff8a9820551e41a0277fd0261e040bcb8cedc0e6df3a81dbf236997",
+    "backend/query_rule_fallback.py": "5f15e6f8346c65743f3c948d8f794eef66e480ec2d4d0861a9d97d1aa27dcd28",
+    "backend/query_understanding_models.py": "24208d4bfc357a08c9bb4c7ee2fdd2e4f5ac4050e567af0ee5ae3e76c3ed3b71",
+    "scripts/evaluate_query_understanding.py": "4f3151cbc12afbc7b7dcb5222f9c7a9d1ec1f0adf4b78707c4d7be17535b645e"
+  },
+  "fixture_sha256": "14d4ad48f6ed851e8b7c411bb695d17a3e7cb6bae055f4abba8ba9451a8f2d64",
+  "evaluation_note": "Production rules-first strategy; 19 developer fixtures, one real-provider run at configured 10s timeout. Fourteen rule decisions include one clarification. All five unresolved requests timed out and used safe rule recovery. Not production end-to-end latency or answer correctness."
+}

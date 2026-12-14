@@ -1,0 +1,667 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import secrets
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
+from uuid import UUID
+
+import anyio
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
+from sqlalchemy import func, select, text
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from backend.access import (
+    accessible_project_filter,
+    accessible_project_or_404,
+    project_access,
+    require_project_permission,
+)
+from backend.admin_routes import router as company_router
+from backend.artifact_routes import router as artifact_router
+from backend.audit import audit_event
+from backend.auth_routes import router as auth_router
+from backend.chat_routes import router as chat_router
+from backend.config import get_settings
+from backend.db import bootstrap_identity, get_session, init_db
+from backend.execution_routes import router as execution_router
+from backend.file_routes import router as file_router
+from backend.knowledge_routes import router as knowledge_router
+from backend.member_import_routes import router as member_import_router
+from backend.models import (
+    AgentRun,
+    AgentStep,
+    Approval,
+    IdempotencyRecord,
+    Project,
+    ProjectCollaboration,
+    ProjectDocument,
+    ProjectMembership,
+    Tenant,
+)
+from backend.onboarding import router as onboarding_router
+from backend.platform_routes import router as platform_router
+from backend.project_access_routes import router as project_access_router
+from backend.project_routes import router as project_brief_router
+from backend.project_task_routes import router as project_task_router
+from backend.retrieval_status import router as retrieval_status_router
+from backend.schemas import (
+    Envelope,
+    PlanningGraphState,
+    ProjectCreate,
+    RunStatus,
+)
+from backend.security import (
+    CSRF_COOKIE,
+    Principal,
+    current_principal,
+    idempotency_key,
+    require_company_admin,
+)
+from backend.state_machine import (
+    ProjectLifecycle,
+    RunLifecycle,
+    transition_project,
+    transition_run,
+)
+from backend.support_routes import platform_router as platform_support_router
+from backend.support_routes import router as support_router
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    from backend.observability import setup
+    setup()
+    from backend.db import engine
+    from backend.runtime_guard import check_runtime_role
+    async with engine.connect() as connection:
+        await check_runtime_role(connection)
+    await init_db()
+    await bootstrap_identity()
+    task = None
+    if get_settings().local_indexer_enabled and get_settings().rag_mode == "real":
+        from backend.local_indexer import maintain_indexes
+        task = asyncio.create_task(maintain_indexes())
+    context_task = None
+    settings = get_settings()
+    planning_task = None
+    if settings.execution_mode == "inline":
+        from backend.execution import recover_local_events
+        planning_task = asyncio.create_task(recover_local_events())
+    local_context_worker = settings.chat_context_local_worker if settings.chat_context_local_worker is not None else settings.execution_mode == "inline"
+    if local_context_worker and (settings.chat_context_mode != "off" or settings.chat_history_enabled or settings.chat_automatic_memory_enabled):
+        from backend.context_maintenance import maintain_local
+        context_task = asyncio.create_task(maintain_local())
+    try:
+        yield
+    finally:
+        if planning_task:
+            planning_task.cancel()
+            await asyncio.gather(planning_task, return_exceptions=True)
+        if context_task:
+            context_task.cancel()
+            await asyncio.gather(context_task, return_exceptions=True)
+        if task:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+
+app = FastAPI(title=get_settings().app_name, version="1.0.0", lifespan=lifespan)
+from backend.observability import instrument, trace_identifier
+
+app.middleware("http")(instrument)
+app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins.split(","), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+
+
+@app.middleware("http")
+async def request_security(request: Request, call_next):
+    request.state.request_id = request.headers.get("X-Request-ID", secrets.token_hex(8))
+    request.state.trace_id = trace_identifier(request.headers.get("traceparent"))
+    exempt = {"/api/auth/login", "/api/auth/platform/login", "/api/auth/password/forgot", "/api/auth/password/reset"}
+    exempt.update({"/api/auth/register", "/api/auth/verify-email"})
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path.startswith("/api/"):
+        invitation_path = (request.url.path.startswith("/api/auth/invitations/")
+                           or request.url.path.startswith("/api/auth/platform-invitations/"))
+        if request.url.path not in exempt and not invitation_path:
+            cookie, header = request.cookies.get(CSRF_COOKIE), request.headers.get("X-CSRF-Token")
+            if not cookie or not header or not secrets.compare_digest(cookie, header):
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "CSRF 校验失败"},
+                    headers={
+                        "X-Request-ID": request.state.request_id,
+                        "X-Trace-ID": request.state.trace_id,
+                    },
+                )
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request.state.request_id
+    response.headers["X-Trace-ID"] = request.state.trace_id
+    return response
+
+
+app.include_router(execution_router)
+app.include_router(auth_router)
+app.include_router(onboarding_router)
+app.include_router(member_import_router)
+app.include_router(company_router)
+app.include_router(platform_router)
+app.include_router(project_access_router)
+app.include_router(support_router)
+app.include_router(platform_support_router)
+app.include_router(artifact_router)
+app.include_router(knowledge_router)
+app.include_router(file_router)
+app.include_router(project_task_router)
+app.include_router(project_brief_router)
+from backend import chat_actions  # noqa: F401 -- register guarded chat action routes
+
+app.include_router(chat_router)
+from backend.memory_items import router as memory_router
+
+app.include_router(memory_router)
+from backend.entity_memory_routes import router as entity_memory_router
+
+app.include_router(entity_memory_router)
+from backend.project_memory_routes import router as project_memory_router
+
+app.include_router(project_memory_router)
+from backend.chat_mcp import router as mcp_router
+
+app.include_router(mcp_router)
+from backend.tool_routes import router as tool_router
+
+app.include_router(tool_router)
+app.include_router(retrieval_status_router)
+from backend.project_planning.routes import router as project_planning_router
+
+app.include_router(project_planning_router)
+
+
+@app.exception_handler(IntegrityError)
+async def identity_conflict(request: Request, exc: IntegrityError):
+    return JSONResponse(status_code=409, content={"detail": "数据发生并发冲突或信息重复，请刷新后重试"})
+
+
+def envelope(request: Request, data: object) -> Envelope:
+    return Envelope(data=data, request_id=request.state.request_id, trace_id=request.state.trace_id)
+
+
+async def project_or_404(session: AsyncSession, project_id: str, user: Principal) -> Project:
+    return await accessible_project_or_404(session, project_id, user)
+
+
+async def run_or_404(session: AsyncSession, run_id: str, user: Principal, *, check_sources: bool = True) -> AgentRun:
+    run = await session.scalar(select(AgentRun).where(AgentRun.id == run_id))
+    if not run:
+        raise HTTPException(404, "Run not found")
+    project = await accessible_project_or_404(session, run.project_id, user, include_deleted=True)
+    await require_project_permission(session, project, user, "run.view")
+    if run.workflow_kind != "planning_v1":
+        raise HTTPException(404, "计划编制记录不存在")
+    if check_sources:
+        from backend.project_planning.checks import sources as planning_sources
+        await planning_sources(session, run)
+    return run
+
+
+async def idempotent(session: AsyncSession, user: Principal, scope: str, key: str):
+    return await session.scalar(select(IdempotencyRecord).where(IdempotencyRecord.tenant_id == user.tenant_id, IdempotencyRecord.scope == scope, IdempotencyRecord.key == key))
+
+
+async def project_summary(session: AsyncSession, project: Project, user: Principal) -> dict:
+    from backend.project_planning.presentation import summary as planning_summary
+    access = await project_access(session, project, user)
+    document = await session.scalar(select(ProjectDocument).where(ProjectDocument.project_id == project.id, ProjectDocument.tenant_id == project.tenant_id))
+    latest_run = None
+    if "run.view" in access["permissions"]:
+        latest_run = await session.scalar(select(AgentRun).where(AgentRun.project_id == project.id, AgentRun.workflow_kind == "planning_v1", AgentRun.tenant_id == project.tenant_id).order_by(AgentRun.created_at.desc()).limit(1))
+    latest_approval = None
+    if latest_run and "approval.view" in access["permissions"]:
+        latest_approval = await session.scalar(select(Approval).where(Approval.run_id == latest_run.id, Approval.tenant_id == project.tenant_id).order_by(Approval.created_at.desc()).limit(1))
+    status = project.lifecycle_status
+    permissions = sorted(access["permissions"])
+    active_run = bool(latest_run and latest_run.status in {"pending", "running", "waiting_approval", "preparing_materials", "blocked"})
+    # Card links only navigate. Starting, continuing and retrying remain guarded
+    # operations in the planning workspace.
+    start_permission = "run.start"
+    card_notice = None
+    if status == "blocked":
+        card_notice = {"title": "项目已阻塞", "description":
+            latest_approval.comment if latest_approval and latest_approval.comment else
+            "请点击“定制计划”查看原因和处理建议。" if latest_run else
+            "请点击“定制计划”检查项目资料并编制实施计划。"}
+    return {
+        "id": project.id, "name": project.name, "customer_name": project.customer_name,
+        "status": status, "lifecycle_status": status, "version": project.version,
+        "execution_status": latest_run.status if latest_run else None,
+        "planning_summary": planning_summary(latest_run) if latest_run else None,
+        "card_actions": [
+            {"id": "details", "label": "查看详情", "href": f"/app/projects/{project.id}"},
+            {"id": "planning", "label": "定制计划", "href": f"/app/projects/{project.id}?tab=planning"},
+        ],
+        "card_notice": card_notice,
+        "created_at": project.created_at.isoformat(), "document": document.content if document else None,
+        "latest_run": ({"id": latest_run.id, "run_number": latest_run.run_number,
+                        "workflow_kind": latest_run.workflow_kind,
+                        "retry_of_run_id": latest_run.retry_of_run_id, "status": latest_run.status,
+                        "version": latest_run.version, "current_node": latest_run.current_node,
+                        "updated_at": latest_run.updated_at.isoformat()} if latest_run else None),
+        "latest_approval": ({"id": latest_approval.id, "kind": latest_approval.kind,
+                             "status": latest_approval.status, "version": latest_approval.version,
+                             "comment": latest_approval.comment,
+                             "decided_by": latest_approval.decided_by} if latest_approval else None),
+        "can_start": (status in {"draft", "ready", "blocked"} or status == "in_progress" and (not latest_run or latest_run.status == "succeeded")) and not active_run and start_permission in access["permissions"],
+        "my_project_role": access["role"], "access_source": access["source"],
+        "permissions": permissions,
+    }
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+
+@app.get("/ready")
+async def ready():
+    from pathlib import Path
+
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+
+    from backend.db import SessionLocal
+
+    expected = ScriptDirectory.from_config(
+        Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    ).get_current_head()
+    try:
+        async with asyncio.timeout(3):
+            async with SessionLocal() as session:
+                current = await session.scalar(text("SELECT version_num FROM alembic_version"))
+        if current != expected:
+            raise HTTPException(503, {"code": "SCHEMA_NOT_READY"})
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(503, {"code": "DATABASE_NOT_READY"}) from None
+    if get_settings().document_storage_backend == "local":
+        from backend.file_storage import storage
+        await asyncio.to_thread(storage().check)
+    return {"status": "ready", "schema_revision": current}
+
+
+@app.get("/metrics", include_in_schema=False, response_class=PlainTextResponse)
+async def metrics():
+    from prometheus_client import generate_latest
+
+    from backend.db import SessionLocal
+    from backend.knowledge_index_models import IndexedDocument
+    from backend.models import KnowledgeDocument, MailDelivery, WorkflowOutbox
+    lines = [generate_latest().decode(), "saas_agent_up 1"]
+    async with SessionLocal() as session:
+        for model, column, name in ((AgentRun, AgentRun.status, "saas_runs"), (Approval, Approval.status, "saas_approvals"), (MailDelivery, MailDelivery.status, "saas_mail")):
+            for status, count in (await session.execute(select(column, func.count()).select_from(model).group_by(column))).all():
+                lines.append(f'{name}{{status="{status}"}} {count}')
+        backlog = await session.scalar(select(func.count()).select_from(WorkflowOutbox).where(WorkflowOutbox.processed.is_(False)))
+        lines.append(f"saas_outbox_pending {backlog}")
+        phases = {phase: 0 for phase in ("pending", "parsing", "indexing", "ready", "failed")}
+        binary_counts = {}
+        binary_parse_ms = {fmt: [] for fmt in ("pdf", "pptx", "xlsx")}
+        ocr_pages = 0
+        oldest = None
+        # The monitoring request has no tenant principal. Query each tenant under
+        # its RLS context so the aggregate reflects the actual queue state.
+        tenant_ids = (list(await session.scalars(select(Tenant.id)))
+                      if session.get_bind().dialect.name == "postgresql" else [None])
+        for tenant_id in tenant_ids:
+            if tenant_id:
+                await session.execute(
+                    text("SELECT set_config('app.current_tenant_id', :tenant_id, true)"),
+                    {"tenant_id": tenant_id},
+                )
+            for phase, count in (await session.execute(
+                select(IndexedDocument.phase, func.count()).group_by(IndexedDocument.phase)
+            )).all():
+                if phase in phases:
+                    phases[phase] += count
+            for filename, phase, document_metrics in (await session.execute(
+                select(IndexedDocument.filename, IndexedDocument.phase, IndexedDocument.metrics)
+            )).all():
+                fmt = filename.rsplit(".", 1)[-1].lower()
+                if fmt not in binary_parse_ms:
+                    continue
+                binary_counts[fmt, phase] = binary_counts.get((fmt, phase), 0) + 1
+                if phase == "ready" and isinstance(document_metrics, dict):
+                    parse_ms = document_metrics.get("parse_ms")
+                    if isinstance(parse_ms, (int, float)) and math.isfinite(parse_ms):
+                        binary_parse_ms[fmt].append(parse_ms)
+                    ocr_pages += document_metrics.get("ocr_pages", 0)
+            tenant_oldest = await session.scalar(select(func.min(KnowledgeDocument.created_at))
+                .join(IndexedDocument, IndexedDocument.origin_id == KnowledgeDocument.id)
+                .where(IndexedDocument.phase.in_(("pending", "parsing", "indexing"))))
+            if tenant_oldest and (oldest is None or tenant_oldest < oldest):
+                oldest = tenant_oldest
+        for phase, count in phases.items():
+            lines.append(f'saas_retrieval_documents{{phase="{phase}"}} {count}')
+        for (fmt, phase), count in sorted(binary_counts.items()):
+            lines.append(f'saas_retrieval_binary_documents{{format="{fmt}",phase="{phase}"}} {count}')
+        for fmt, values in binary_parse_ms.items():
+            if values:
+                values.sort()
+                lines.append(f'saas_retrieval_parse_p95_ms{{format="{fmt}"}} {values[math.ceil(len(values) * 0.95) - 1]}')
+        lines.append(f"saas_retrieval_ocr_pages_indexed {ocr_pages}")
+        age = max(0, (datetime.now(UTC) - oldest).total_seconds()) if oldest else 0
+        lines.append(f"saas_retrieval_oldest_pending_seconds {age}")
+    return "\n".join(lines) + "\n"
+
+
+@app.post("/api/projects")
+async def create_project(payload: ProjectCreate, request: Request, key: str = Depends(idempotency_key), user: Principal = Depends(require_company_admin), session: AsyncSession = Depends(get_session)):
+    existing = await idempotent(session, user, "create_project", key)
+    if existing:
+        return envelope(request, existing.response)
+    company_name = payload.customer_name
+    if user.workspace_kind == "personal" and (
+        payload.assisting_company_id or (payload.company_id and str(payload.company_id) != user.tenant_id)
+    ):
+        raise HTTPException(403, "个人项目不能绑定企业或企业协作")
+    if payload.company_id:
+        company = await session.get(Tenant, str(payload.company_id))
+        if not company or company.status != "active" or company.deleted_at is not None:
+            raise HTTPException(404, "所选公司不存在或已停用")
+        company_name = company.name
+    assisting_company_id = str(payload.assisting_company_id) if payload.assisting_company_id else None
+    if assisting_company_id:
+        if assisting_company_id == user.tenant_id:
+            raise HTTPException(409, "项目归属公司不能作为协助公司")
+        assisting_company = await session.get(Tenant, assisting_company_id)
+        if not assisting_company or assisting_company.kind != "company" or assisting_company.status != "active" or assisting_company.deleted_at is not None:
+            raise HTTPException(404, "所选协助公司不存在或已停用")
+    document = payload.model_dump(mode="json")
+    document["customer_name"] = company_name
+    project = Project(tenant_id=user.tenant_id, name=payload.name, customer_name=company_name, requirements_text=payload.requirements_text, created_by=user.user_id, owner_user_id=user.user_id)
+    session.add(project)
+    await session.flush()
+    session.add(ProjectDocument(tenant_id=user.tenant_id, project_id=project.id, content=document))
+    if get_settings().rag_mode == "real":
+        from backend.retrieval_sources import sync_project
+        await sync_project(session, project)
+    session.add(ProjectMembership(
+        project_id=project.id,
+        tenant_id=user.tenant_id,
+        user_id=user.user_id,
+        project_role="project_manager",
+        primary_role_code="project_manager",
+        granted_by=user.user_id,
+    ))
+    if assisting_company_id:
+        collaboration = ProjectCollaboration(
+            project_id=project.id,
+            owner_tenant_id=user.tenant_id,
+            tenant_id=assisting_company_id,
+            invited_by=user.user_id,
+        )
+        session.add(collaboration)
+        await session.flush()
+        session.add(audit_event(request, user, "project.collaboration_invited", collaboration.id, {
+            "project_id": project.id, "tenant_id": assisting_company_id,
+        }))
+    data = await project_summary(session, project, user)
+    session.add(IdempotencyRecord(tenant_id=user.tenant_id, scope="create_project", key=key, response=data))
+    session.add(audit_event(request, user, "project.created", project.id, {"name": project.name}))
+    await session.commit()
+    return envelope(request, data)
+
+
+@app.get("/api/projects")
+async def list_projects(request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    projects = (await session.scalars(select(Project).where(Project.deleted_at.is_(None), accessible_project_filter(user)).order_by(Project.created_at.desc()))).all()
+    return envelope(request, [await project_summary(session, project, user) for project in projects])
+
+
+@app.get("/api/projects/{project_id}")
+async def get_project(project_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    return envelope(request, await project_summary(session, await project_or_404(session, str(project_id), user), user))
+
+
+@app.get("/api/tasks")
+async def my_tasks(request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    runs = (await session.execute(select(AgentRun, Project.name).join(Project, AgentRun.project_id == Project.id).where(accessible_project_filter(user), Project.deleted_at.is_(None), AgentRun.workflow_kind == "planning_v1", AgentRun.status.in_(["preparing_materials", "waiting_approval", "blocked", "failed", "cancelled"])).order_by(AgentRun.updated_at.desc()))).all()
+    tasks = []
+    for run, project_name in runs:
+        latest = await session.scalar(select(func.max(AgentRun.run_number)).where(AgentRun.project_id == run.project_id))
+        if latest != run.run_number:
+            continue
+        actions = await run_actions(session, run, user)
+        if actions:
+            from backend.project_planning.presentation import summary as planning_summary
+            tasks.append({"run_id": run.id, "project_id": run.project_id, "project_name": project_name,
+                          "planning_summary": planning_summary(run),
+                          "workflow_kind": run.workflow_kind,
+                          "run_number": run.run_number, "current_node": run.current_node,
+                          "status": run.status, "reason": run.state.get("blocking_reason"), "actions": actions})
+    return envelope(request, tasks)
+
+
+@app.delete("/api/projects/{project_id}")
+async def delete_project(project_id: UUID, request: Request, key: str = Depends(idempotency_key), user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    existing = await idempotent(session, user, "delete_project", key)
+    if existing:
+        return envelope(request, existing.response)
+    project = await project_or_404(session, str(project_id), user)
+    await require_project_permission(session, project, user, "project.delete")
+    project.deleted_at, project.deleted_by = datetime.now(UTC), user.user_id
+    data = {"id": project.id, "deleted": True, "recoverable_days": 30}
+    session.add(IdempotencyRecord(tenant_id=user.tenant_id, scope="delete_project", key=key, response=data))
+    session.add(audit_event(request, user, "project.deleted", project.id, {"name": project.name, "soft_delete": True}))
+    await session.commit()
+    return envelope(request, data)
+
+
+@app.post("/api/runs/{run_id}/cancel")
+async def cancel_run(
+    run_id: UUID,
+    request: Request,
+    key: str = Depends(idempotency_key),
+    user: Principal = Depends(current_principal),
+    session: AsyncSession = Depends(get_session),
+):
+    existing = await idempotent(session, user, "cancel_run", key)
+    if existing:
+        return envelope(request, existing.response)
+    run = await run_or_404(session, str(run_id), user, check_sources=False)
+    project = await project_or_404(session, run.project_id, user)
+    await require_project_permission(session, project, user, "run.cancel")
+    locked_run = await session.scalar(
+        select(AgentRun).where(AgentRun.id == str(run_id)).with_for_update()
+    )
+    if not locked_run or locked_run.status not in {"pending", "running", "waiting_approval", "preparing_materials", "blocked"}:
+        raise HTTPException(409, "只有进行中的 Run 可以取消")
+    run = locked_run
+
+    pending_approvals = (await session.scalars(
+        select(Approval).where(
+            Approval.run_id == run.id,
+            Approval.status == "pending",
+        ).with_for_update()
+    )).all()
+    for pending_approval in pending_approvals:
+        pending_approval.status = "cancelled"
+        pending_approval.comment = "Run 已由项目成员取消"
+        pending_approval.decided_by = user.subject
+        pending_approval.decided_at = datetime.now(UTC)
+        pending_approval.version += 1
+
+    state = PlanningGraphState.model_validate(run.state)
+    state.status = RunStatus.CANCELLED
+    if state.planning:
+        from backend.project_planning.governance import stop_record
+        stop_record(state.planning, "CANCELLED", "本轮已由项目成员取消。", "可查看已保存内容；新版本沿用问题历史及项目累计用量。")
+    state.updated_at = datetime.now(UTC)
+    transition_run(run, RunLifecycle.CANCELLED)
+    if project.lifecycle_status == ProjectLifecycle.IN_PROGRESS:
+        transition_project(project, ProjectLifecycle.BLOCKED)
+    run.state = state.model_dump(mode="json")
+    run.updated_at = datetime.now(UTC)
+    data = {"id": run.id, "status": run.status, "version": run.version,
+            "project_status": project.lifecycle_status}
+    session.add(IdempotencyRecord(
+        tenant_id=user.tenant_id, scope="cancel_run", key=key, response=data
+    ))
+    from backend.execution_journal import sync_run
+    await sync_run(session, run)
+    session.add(audit_event(request, user, "run.cancelled", run.id, {
+        "project_id": project.id, "run_number": run.run_number,
+    }))
+    await session.commit()
+    return envelope(request, data)
+
+
+@app.get("/api/runs/{run_id}")
+async def get_run(run_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    run = await run_or_404(session, str(run_id), user)
+    return envelope(request, {"id": run.id, "project_id": run.project_id, "workflow_kind": run.workflow_kind,
+                              "run_number": run.run_number, "retry_of_run_id": run.retry_of_run_id,
+                              "status": run.status, "version": run.version,
+                              "current_node": run.current_node, "state": PlanningGraphState.model_validate(run.state).model_dump(mode="json"),
+                              "blocking_reason": run.state.get("blocking_reason"),
+                              "allowed_actions": await run_actions(session, run, user),
+                              "trace_id": run.trace_id, "snapshot_version": run.snapshot_version})
+
+
+@app.get("/api/runs/{run_id}/steps")
+async def get_run_steps(run_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    run = await run_or_404(session, str(run_id), user)
+    rows = (await session.scalars(select(AgentStep).where(AgentStep.run_id == str(run_id), AgentStep.tenant_id == run.tenant_id).order_by(AgentStep.sequence.asc()))).all()
+    return envelope(request, [{"id": x.id, "sequence": x.sequence, "node": x.node,
+                               "status": x.status, "detail": x.detail,
+                               "created_at": x.created_at.isoformat()} for x in rows])
+
+
+@app.get("/api/runs/{run_id}/snapshots")
+async def get_run_snapshots(run_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    from backend.run_snapshots import RunSnapshot, inputs, verify
+    run = await run_or_404(session, str(run_id), user)
+    await inputs(session, run)
+    rows = list(await session.scalars(select(RunSnapshot).where(RunSnapshot.run_id == run.id,
+                        RunSnapshot.tenant_id == run.tenant_id).order_by(RunSnapshot.sequence)))
+    for row in rows:
+        verify(row, run)
+    return envelope(request, {"version": run.snapshot_version,
+        "status": "protected" if run.snapshot_version else "unprotected",
+        "revisions": [{"id": row.id, "kind": row.kind, "sequence": row.sequence,
+                       "content_hash": row.content_hash, "created_at": row.created_at.isoformat()} for row in rows]})
+
+
+@app.get("/api/runs/{run_id}/snapshots/{snapshot_id}")
+async def get_run_snapshot(run_id: UUID, snapshot_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    from backend.run_snapshots import RunSnapshot, verify
+    run = await run_or_404(session, str(run_id), user)
+    item = await session.get(RunSnapshot, str(snapshot_id))
+    if item is None or item.run_id != run.id or item.tenant_id != run.tenant_id:
+        raise HTTPException(404, "执行快照不存在")
+    verify(item, run)
+    return envelope(request, {"id": item.id, "kind": item.kind, "content_hash": item.content_hash,
+                              "payload": item.payload})
+
+
+@app.get("/api/runs/{run_id}/events")
+async def run_events(run_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    await run_or_404(session, str(run_id), user)
+    await session.commit()
+    async def stream():
+        from backend.db import SessionLocal
+        last = ""
+        for _ in range(120):
+            try:
+                # A browser closes SSE immediately after a terminal update.
+                # Finish this short transaction and its cleanup before honoring
+                # cancellation, so the pool never reuses a half-closed connection.
+                with anyio.CancelScope(shield=True):
+                    async with SessionLocal() as poll_session:
+                        viewer = await current_principal(request, poll_session)
+                        run = await run_or_404(poll_session, str(run_id), viewer)
+                        current = json.dumps({"status": run.status, "node": run.current_node, "trace_id": run.trace_id, "version": run.version}, ensure_ascii=False)
+                        status = run.status
+                        await poll_session.commit()
+            except HTTPException:
+                yield 'event: error\ndata: {"message":"access revoked"}\n\n'
+                return
+            if current != last:
+                yield f"event: run\ndata: {current}\n\n"
+                last = current
+            if status in {"succeeded", "failed", "cancelled"}:
+                return
+            await asyncio.sleep(1)
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+@app.get("/api/approvals")
+async def list_approvals(request: Request, run_id: UUID | None = None, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    query = (
+        select(Approval)
+        .join(AgentRun, AgentRun.id == Approval.run_id)
+        .join(Project, Project.id == AgentRun.project_id)
+        .where(accessible_project_filter(user))
+        .order_by(Approval.created_at.desc())
+    )
+    if run_id:
+        query = query.where(Approval.run_id == str(run_id))
+    rows = (await session.scalars(query)).all()
+    visible = []
+    for item in rows:
+        run = await session.get(AgentRun, item.run_id)
+        project = await session.get(Project, run.project_id) if run else None
+        if not project or not run or run.workflow_kind != "planning_v1":
+            continue
+        try:
+            await require_project_permission(session, project, user, "approval.view")
+            if run.workflow_kind == "planning_v1":
+                from backend.project_planning.checks import sources as planning_sources
+                await planning_sources(session, run)
+        except HTTPException:
+            continue
+        visible.append({"id": item.id, "run_id": item.run_id, "kind": item.kind,
+                        "status": item.status, "version": item.version, "payload": item.payload,
+                        "comment": item.comment, "decided_by": item.decided_by,
+                        "decided_at": item.decided_at.isoformat() if item.decided_at else None,
+                        "created_at": item.created_at.isoformat()})
+    return envelope(request, visible)
+
+
+async def run_actions(session: AsyncSession, run: AgentRun, user: Principal) -> list[str]:
+    project = await accessible_project_or_404(session, run.project_id, user, include_deleted=True)
+    if project.deleted_at or run.workflow_kind != "planning_v1":
+        return []
+    from backend.project_planning.routes import view
+    try:
+        return (await view(session, run, project, user))["allowed_actions"]
+    except HTTPException:
+        return []
+
+
+async def latest_run_for_project(session: AsyncSession, project_id: str, user: Principal):
+    project = await project_or_404(session, project_id, user)
+    run = await session.scalar(select(AgentRun).where(AgentRun.project_id == project_id, AgentRun.workflow_kind == "planning_v1", AgentRun.tenant_id == project.tenant_id).order_by(AgentRun.created_at.desc()))
+    if not run:
+        raise HTTPException(404, "Run not found")
+    if run.workflow_kind == "planning_v1":
+        from backend.project_planning.checks import sources as planning_sources
+        await planning_sources(session, run)
+    return run
+
+
+@app.get("/api/projects/{project_id}/plan")
+async def project_plan(project_id: UUID, request: Request, user: Principal = Depends(current_principal), session: AsyncSession = Depends(get_session)):
+    run = await latest_run_for_project(session, str(project_id), user)
+    return envelope(request, run.state.get("planning", {}).get("plan"))
+
+
+# Register last so API routes take precedence over browser history routes.
+from backend.frontend import mount_frontend
+
+mount_frontend(app)

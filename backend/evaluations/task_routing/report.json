@@ -1,0 +1,807 @@
+{
+  "fixture_count": 21,
+  "repeats": 50,
+  "baseline": {
+    "name": "legacy_runtime_query_direct",
+    "route_accuracy": 0.6666666666666666,
+    "task_exact_match": null,
+    "task_metrics_reason": "Legacy single-route classifier has no task contract.",
+    "parser_mean_ms": 0.047604666670806525,
+    "parser_p95_ms": 0.08379999781027436
+  },
+  "after": {
+    "route_accuracy": 1.0,
+    "task_exact_match": 1.0,
+    "task_count_accuracy": 1.0,
+    "unavailable_case_count": 4,
+    "unavailable_exact_match": 1.0,
+    "parser_mean_ms": 0.6956475237356721,
+    "parser_p95_ms": 1.4014000043971464
+  },
+  "unmeasured": [
+    "real_retrieval_recall",
+    "real_rerank_precision",
+    "generated_answer_correctness",
+    "production_end_to_end_latency",
+    "production_enumeration_completeness"
+  ],
+  "limitations": "Hand-authored implementation regression fixtures, not a held-out business benchmark. Parser timing only; no external services or model calls.",
+  "cases": [
+    {
+      "id": "current-owner",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "current-status-owner",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner",
+            "status"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner",
+            "status"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "role-duty",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "eligibility-not-identity",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "unsupported-imported-count",
+      "expected": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "imported_member_count"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "imported_member_count"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "CAPABILITY_UNAVAILABLE",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "unsupported-actual-date",
+      "expected": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "actual_go_live_date"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "actual_go_live_date"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "CAPABILITY_UNAVAILABLE",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "task-uuid-not-date",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "read",
+          "entity": "12345678-1234-1234-1234-123456789abc",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "read",
+          "entity": "12345678-1234-1234-1234-123456789abc",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "count-with-details",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "mixed-three-tasks",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        },
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "current"
+        },
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        },
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "current"
+        },
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "MIXED",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "document-value",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "independent-comparison",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "current"
+        },
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-008",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "current"
+        },
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-008",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "api-product-version",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "product_version"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "product_version"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "unavailable-business-history",
+      "expected": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "source_version"
+        }
+      ],
+      "actual": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "owner"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "source_version"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "CAPABILITY_UNAVAILABLE",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "identity",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "identity"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "identity"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "enumeration-rules",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "condition"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "condition"
+          ],
+          "operation": "rules",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "current-document-fact",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "read",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "document-cause",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "explain",
+          "entity": "PLAN-007",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "fact"
+          ],
+          "operation": "explain",
+          "entity": "PLAN-007",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "project-list",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "project_count"
+          ],
+          "operation": "list",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "project_count"
+          ],
+          "operation": "list",
+          "entity": "*",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "tasks-in-project",
+      "expected": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "XL-107",
+          "time": "current"
+        }
+      ],
+      "actual": [
+        {
+          "path": "STRUCTURED_READ",
+          "status": "READY",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "XL-107",
+          "time": "current"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "STRUCTURED_READ",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "unsupported-event-range",
+      "expected": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "event_range"
+        }
+      ],
+      "actual": [
+        {
+          "path": null,
+          "status": "CAPABILITY_UNAVAILABLE",
+          "attributes": [
+            "tasks"
+          ],
+          "operation": "count",
+          "entity": "*",
+          "time": "event_range"
+        }
+      ],
+      "baseline_route": "STRUCTURED_READ",
+      "expected_route": "CAPABILITY_UNAVAILABLE",
+      "before_route_correct": false,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    },
+    {
+      "id": "source-version",
+      "expected": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "source_version"
+        }
+      ],
+      "actual": [
+        {
+          "path": "DOCUMENT_HYBRID",
+          "status": "READY",
+          "attributes": [
+            "limit"
+          ],
+          "operation": "read",
+          "entity": "PLAN-007",
+          "time": "source_version"
+        }
+      ],
+      "baseline_route": "DOCUMENT_HYBRID",
+      "expected_route": "DOCUMENT_HYBRID",
+      "before_route_correct": true,
+      "after_route_correct": true,
+      "task_exact_match": true,
+      "task_count_correct": true,
+      "unavailable_correct": true
+    }
+  ]
+}
